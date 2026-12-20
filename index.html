@@ -282,7 +282,7 @@ const F={
 const FD=id=>(S.over||{})[id]||F[id]||(S.custom||{})[id];
 const OT={flu:"gripe o resfriado",throat:"dolor de garganta",cough:"tos o congestión",fever:"fiebre o escalofríos",sore:"agujetas",headache:"dolor de cabeza leve (sin mareo)",photo:"molesta la luz o el ruido",neck:"cuello o trapecios muy tensos",back:"dolor lumbar",shoulder:"dolor de hombro",sick:"malestar general",dehyd:"poca agua hoy",alc:"alcohol anoche",caf:"mucha cafeína",skip:"salté comidas"};
 const GI={bloat:"hinchazón",reflux:"acidez o reflujo",nausea:"náuseas",gas:"gases o cólicos",constip:"estreñimiento",diarrhea:"diarrea"};
-const VER="v3.6.1";const XS=id=>id==="XT"||id==="XF";
+const VER="v3.6.2";const XS=id=>id==="XT"||id==="XF";
 const DEF={set:{unit:"kg",mode:"F2",mil:true,scheme:{},age:32,h:176,w:81,kT:2450,kR:2250,prot:155,fat:70,am:"auto",goal:"recomp",days:[1,2,3,5,6],lang:"en",keepMonths:6,rmode:"warn",lastTrain:"",normMin:120,legMin:150,
  times:{wake:"05:00",bf:"07:00",snack:"10:15",lunch:"12:30",pre:"14:45",gym:"16:00",dinner:"18:15",wind:"20:45"}},
  zones:[{id:"z1",n:"Rodilla izquierda",g:"knee"},{id:"z2",n:"Rodilla derecha",g:"knee"},{id:"z3",n:"Codo izquierdo",g:"elbow"},{id:"z4",n:"Codo derecho",g:"elbow"}],cp:{},meals:{bf:[{k:"huevo",q:3},{k:"queso",q:30},{k:"agua",q:1}],snack:[{k:"yog",q:200},{k:"avena",q:30}],lunch:[{l:"Sopa",k:"sopa_verd",q:250},{l:"Carne",k:"carne",q:120},{l:"Ensalada",k:"verd",q:1},{l:"Jugo",k:"jugo",q:1},{l:"Postre",k:"dulce",q:1},{l:"Arroz",k:"arroz",q:150},{l:"Energético",k:"papafrita",q:80}],pre:[{k:"banano",q:1},{k:"avena",q:40},{k:"leche",q:250}]},tw:null,sw:null,pri:{},custom:{},over:{},food:{},hist:[],body:[],check:{},live:null,absLog:[],aura:"",sum:{},cau:null,epi:[],tier:{},rest:{}};
@@ -304,7 +304,8 @@ if(window.claude&&claude.use)claude.use("downloads").then(d=>{dl=d}).catch(()=>{
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const iso=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-const daysAgo=s=>{if(!s)return null;const d=Math.round((new Date(iso()+"T12:00")-new Date(s+"T12:00"))/864e5);return isFinite(d)&&d>=0?d:null};
+let _dat="",_dac=new Map();
+const daysAgo=s=>{if(!s)return null;const t=iso();if(t!==_dat){_dat=t;_dac.clear()}let v=_dac.get(s);if(v===undefined){const d=Math.round((new Date(t+"T12:00")-new Date(s+"T12:00"))/864e5);v=isFinite(d)&&d>=0?d:null;if(_dac.size>6000)_dac.clear();_dac.set(s,v)}return v};
 const futureDate=s=>!!s&&new Date(s+"T12:00")>new Date(iso()+"T12:00");
 const agoTxt=s=>{if(!s)return"";if(futureDate(s))return"⚠️ Fecha futura: se ignora";const d=daysAgo(s);return d===0?"hoy":"hace "+d+" día(s)"};
 const num2=s=>{const v=parseFloat(String(s).replace(",","."));return isFinite(v)?v:0};
@@ -1891,7 +1892,7 @@ ${sfe(exHistCard,"Historial por ejercicio")}
 ${sfe(bitacora,"Bitácora")}${sfe(headProg,"Dolor de cabeza")}${sfe(painCard,"Molestias")}
 ${sfe(epiCard,"Episodios")}`}
 const CHLOG=[
-["3.6.1","20 dic","Arreglo: al restaurar una copia de seguridad antigua, Progreso se quedaba congelado hasta reabrir la app. Ahora la app se recarga sola al restaurar. Si una tarjeta falla por algún dato, muestra qué falló y el resto sigue funcionando. Bitácora: el botón No contar pasó a un icono compacto al final de cada fila.","Fix: restoring an older backup left Progress frozen until the app was reopened. The app now reloads by itself after restoring. If a card fails because of some data, it shows what failed and the rest keeps working. Log: the Skip button is now a compact icon at the end of each row."],
+["3.6.2","20 dic","Arreglo: al restaurar una copia de seguridad antigua, Progreso se quedaba congelado hasta reabrir la app. Ahora la app se recarga sola al restaurar. Si una tarjeta falla por algún dato, muestra qué falló y el resto sigue funcionando. Bitácora: el botón No contar pasó a un icono compacto al final de cada fila. Progreso y Hoy abren más rápido con muchos meses de datos. Al cambiar la hora de una comida, el selector ya no se cierra solo mientras lo mueves.","Fix: restoring an older backup left Progress frozen until the app was reopened. The app now reloads by itself after restoring. If a card fails because of some data, it shows what failed and the rest keeps working. Log: the Skip button is now a compact icon at the end of each row. Progress and Today open faster with many months of data. Changing a meal time no longer closes the picker while you move it."],
 ["3.6.0","20 dic","Semana adaptada a ti: si en los últimos días dormiste poco o comiste poco y la semana ya iba justa, la app propone una sesión menos (la de menor prioridad) y la devuelve sola si mejoras. Pasadas las 11 pm sin entrenar, hoy cuenta como día saltado y se reacomoda el resto de la semana.","Week adapted to you: if you slept or ate little in recent days and the week was already tight, the app suggests one session less (the lowest priority) and brings it back by itself if you improve. After 11 pm with no training, today counts as skipped and the rest of the week is rearranged."],
 ["3.5.0","20 dic","Días de descanso: en F1 y F2, si hoy no es día de entreno en tu horario, la app dice que hoy descansas en lugar de sugerir la siguiente rutina. Si decides entrenar, el botón «Entrenar de todos modos» te propone la sesión que menos choca con tu descanso. Shuru y Full body no cambian.","Rest days: in F1 and F2, if today is not a training day in your schedule the app says you rest instead of suggesting the next routine. If you decide to train, the Train anyway button offers the session that clashes least with your rest. Shuru and Full body are unchanged."],
 ["3.4.1","20 dic","Arreglo del descanso hacia adelante: ahora respeta el descanso completo de cada zona (piernas, espalda y glúteo, 3 días) y no solo 48 h, así que no sugiere Pierna A hoy si el martes toca Pierna A. Si la sesión es la que toca hoy en tu semana, se respeta tu rutina tal cual. Además, los días de la semana siguiente usan su sesión fija aunque hoy hayas adelantado otra.","Look-ahead rest fix: it now respects each area's full rest (legs, back and glutes, 3 days) instead of just 48 h, so it no longer suggests Legs A today when Tuesday is Legs A. If the session is the one scheduled for today it is left as is. Days of next week also use their fixed session even if you moved another one forward today."],
@@ -2148,8 +2149,9 @@ document.addEventListener("change",ev=>{const x=ev.target,d=x.dataset;if(d.xh!==
  else if(x.hasAttribute("data-aura"))S.aura=x.value
  else if(x.hasAttribute("data-mil"))S.set.mil=x.checked
  else return;
- save();render()});
-document.addEventListener("focusout",ev=>{if(ev.target.type==="time"&&ev.target.dataset.t)setTimeout(()=>{const a=document.activeElement;if(!(a&&a.type==="time"))render()},150)});
+ save();if(x.type==="time"||x.type==="date"){RDEFER=true;return}render()});
+let RDEFER=false;
+document.addEventListener("focusout",ev=>{const tg=ev.target;if((tg.type==="time"||tg.type==="date")&&(RDEFER||tg.dataset.t))setTimeout(()=>{const a=document.activeElement;if(!(a&&(a.type==="time"||a.type==="date"))){RDEFER=false;render()}},150)});
 document.addEventListener("toggle",ev=>{if(ev.target.id==="fdet")fopen=ev.target.open;if(ev.target.id==="pdet")painOpen=ev.target.open;if(ev.target.id==="wkdet")wkOpen=ev.target.open},true);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){acx();wakeSync();tick();const a=document.activeElement;if(!S.live&&!(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))render()}});
 
