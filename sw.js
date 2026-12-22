@@ -1,4 +1,4 @@
-const C="recomp-3.8.1",B="recomp-bank";
+const C="recomp-3.8.5",B="recomp-bank";
 const A=["./","index.html","manifest.webmanifest","icon.png","icon-192.png","apple-touch-icon.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!==B).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
