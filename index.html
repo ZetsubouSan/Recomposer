@@ -377,7 +377,11 @@ const E={
  elevm:["Elevación palmas arriba · mancuerna (pecho superior)","Pecho superior","12-15",75],
  sq:["Press con mancuerna apretada entre palmas","Pecho","10-13",90],
  lysr:["Elevación posterior acostado de lado","Hombro posterior","10-12",75],
- pecm:["Aperturas en máquina sentado","Pecho","12-15",90]
+ pecm:["Aperturas en máquina sentado","Pecho","12-15",90],
+ prea:["Curl predicador con barra EZ (banco Scott)","Bíceps","10-12",75],
+ incfly:["Aperturas inclinadas con mancuernas","Pecho superior","12-15",90],
+ milb:["Press de hombro con barra, sentado","Hombro anterior","8-10",120],
+ tbar:["Remo en T con pecho apoyado","Espalda","8-12",120]
 };
 const EXG={calfs:["ankle"],lfly:["shoulder"],incl:["shoulder","elbow"],bench:["shoulder","elbow"],fly:["shoulder"],rowps:["elbow","shoulder"],rown:["elbow","shoulder"],pull:["elbow","shoulder"],lat:["shoulder"],rfly:["shoulder"],ez:["elbow","wrist"],ham:["elbow","wrist"],push:["elbow"],skull:["elbow"],ext:["knee"],squat:["knee","lowback","hip"],legp:["knee","hip"],vpress:["knee","hip"],hpress:["knee","hip"],thrust:["hip","lowback"],rdl:["lowback","hip"],abd:["hip"],add:["hip"],calf:["ankle"],mil:["shoulder","elbow","neck"],upr:["shoulder","elbow"],shrug:["neck","shoulder"],farm:["wrist","elbow"],wrist:["wrist","elbow"]};
 const ZG={knee:"Rodilla",elbow:"Codo",shoulder:"Hombro",wrist:"Muñeca / antebrazo",neck:"Cuello / trapecio",lowback:"Zona lumbar",hip:"Cadera / glúteo",ankle:"Tobillo / Aquiles / pantorrilla",other:"Otra (solo seguimiento)"};
@@ -507,7 +511,7 @@ Object.assign(F,{c1797094620307:["Avena con proteína","g",413,14,71,10],c179770
 const FD=id=>(S.over||{})[id]||F[id]||(S.custom||{})[id];
 const OT={flu:"gripe o resfriado",throat:"dolor de garganta",cough:"tos o congestión",fever:"fiebre o escalofríos",sore:"agujetas",headache:"dolor de cabeza leve (sin mareo)",photo:"molesta la luz o el ruido",neck:"cuello o trapecios muy tensos",back:"dolor lumbar",shoulder:"dolor de hombro",sick:"malestar general",dehyd:"poca agua hoy",alc:"alcohol anoche",caf:"mucha cafeína",skip:"salté comidas"};
 const GI={bloat:"hinchazón",reflux:"acidez o reflujo",nausea:"náuseas",gas:"gases o cólicos",constip:"estreñimiento",diarrhea:"diarrea"};
-const VER="v3.25.0";const XS=id=>id==="XT"||id==="XF";
+const VER="v3.27.0";const XS=id=>id==="XT"||id==="XF";
 const DEF={set:{unit:"kg",mode:"F2",mil:true,scheme:{},age:"",h:"",w:"",kT:2450,kR:2250,prot:155,fat:70,am:"auto",goal:"recomp",days:[],lang:(/^es/i.test(navigator.language||"")?"es":"en"),theme:"lima",keepMonths:6,rmode:"warn",lastTrain:"",normMin:120,legMin:150,
  times:{wake:"",bf:"",snack:"",lunch:"",pre:"",gym:"",dinner:"",wind:""}},
  zones:[],cp:{},meals:{bf:[],snack:[],lunch:[],pre:[]},tw:null,sw:null,pri:{},custom:{},over:{},food:{},hist:[],body:[],check:{},live:null,absLog:[],aura:"",sum:{},cau:null,epi:[],tier:{},rest:{}};
@@ -725,16 +729,16 @@ pecm:["Sentado con la espalda apoyada, antebrazos o manos en las asas. Cierra lo
 CU.hpress=["Prensa con apoyo en la espalda: el recorrido va a 45° respecto al suelo y el respaldo queda a 45° del movimiento. En reposo la espalda queda algo flexionada contra el respaldo. Empuja con la espalda y las piernas, sin cargar los hombros y sin bloquear las rodillas. Exhala al empujar.","Back-supported press: the movement is at 45° to the floor and the backrest sits at 45° to the movement. At rest the back is slightly flexed against the pad. Push with the back and legs, without loading the shoulders and without locking the knees. Exhale as you push."];
 /* alternativas (todas bidireccionales vía VAR/ALIAS) */
 const GRP=[
- ["bench",["benchm","cgp","dbp","dips","incl","fly"]],
- ["incl",["inclm","inclb","benchm","lfly"]],
- ["fly",["pecm","dfly","bench"]],
- ["lfly",["elevd","elevm","fly","incl"]],
- ["rown",["rowm","rowps","rowsu","bor","borsu","row1"]],
- ["rowps",["rowm","rown","rowsu","bor","borsu"]],
- ["pull",["pullpr","pullsu","pullcl","pullup","pullw","rowm"]],
+ ["bench",["benchm","cgp","dbp","sq","dips","incl","fly"]],
+ ["incl",["inclm","inclb","rincl","benchm","lfly","incfly","elevd"]],
+ ["fly",["pecm","dfly","incfly","bench"]],
+ ["lfly",["incfly","elevd","elevm","fly","incl"]],
+ ["rown",["rowm","tbar","rowps","rowsu","bor","borsu","row1"]],
+ ["rowps",["rowm","tbar","rown","rowsu","bor","borsu"]],
+ ["pull",["pullpr","pullsu","pullcl","pullup","pullw","cruz","rowm"]],
  ["lat",["latc","upr","lyside"]],["latc",["lat","upr"]],
  ["rfly",["facep","rflym","lysr"]],
- ["mil",["milm","arnold"]],["fr",["frpol"]],
+ ["mil",["milb","milm","arnold","fr"]],["fr",["frpol"]],
  ["ez",["curldb","curlc","ham","revcurl"]],["ham",["curldb","curlc","ez","revcurl"]],
  ["push",["pushr","push1","ovx"]],["ovx",["skull","pushr","push1","push"]],
  ["legp",["hpress","vpress","hackn","legh","stepup","lunge","ext"]],
@@ -745,13 +749,22 @@ const GRP=[
  ["wristf",["wriste","rot"]],["wriste",["wristf","rot"]],["farm",["wristf","wriste"]],
  ["abd",["abdp"]],["abdp",["abd"]],["add",["addp"]],["addp",["add"]]
 ];
+Object.assign(GM,{prea:"Bíceps",incfly:"Pecho superior",milb:"Hombro anterior",tbar:"Espalda"});
+Object.assign(ENN,{prea:"EZ-bar preacher curl",incfly:"Incline dumbbell fly",milb:"Seated barbell shoulder press",tbar:"Chest-supported T-bar row"});
+Object.assign(EXG,{prea:["elbow"],incfly:["shoulder"],milb:["shoulder"],tbar:["elbow","shoulder"]});
+Object.assign(MUS,{prea:[["bi"],["fore"]],incfly:[["pecU"],["pecL","dAnt"]],milb:[["dAnt"],["dLat","tri","pecU","trap"]],tbar:[["lat","mid"],["dPost","trap","bi"]]});
+Object.assign(CU,{
+prea:["Banco Scott, axilas en el borde del apoyo y la parte de atrás de los brazos pegada a él. Agarre supino. Sube sin despegar los codos y baja lento hasta casi estirar, sin dejar caer el peso.","Preacher bench, armpits at the top edge of the pad and the back of your upper arms flat on it. Underhand grip. Curl without lifting the elbows and lower slowly until almost straight, without dropping the weight."],
+incfly:["Banco a 30°, palmas enfrentadas y codos apenas flexionados. Abre en arco hasta sentir estiramiento en la parte alta del pecho, sin bajar más de lo cómodo para el hombro, y junta arriba.","Bench at 30°, palms facing each other and elbows slightly bent. Open in an arc until you feel a stretch in the upper chest, no lower than is comfortable for the shoulder, then bring them together on top."],
+milb:["Sentado con respaldo casi vertical, agarre prono un poco más ancho que los hombros. Baja la barra hasta el mentón y empuja hasta arriba sin arquear la espalda. Usa los soportes del banco.","Seated with a nearly upright backrest, overhand grip slightly wider than your shoulders. Lower the bar to your chin and press overhead without arching your back. Use the bench supports."],
+tbar:["Pecho pegado al apoyo todo el tiempo y pies firmes en la plataforma. Tira del agarre llevando los codos atrás, junta las escápulas y baja hasta estirar.","Chest on the pad the whole time and feet firm on the platform. Pull the handles driving your elbows back, squeeze your shoulder blades and lower to a full stretch."]});
 for(const k of ["pron","supin","wrist","rowcab","platefly","rbench","lyrear","pulluw"])delete VAR[k];
 GRP.forEach(([k,a])=>{VAR[k]=[...a]});
 VAR.upr=["lat","latc","shrug"];VAR.shrug=["upr"];delete VAR.tib;MUS.upr=[["trap","dLat"],["dAnt","bi","fore"]];MUS.rowm=[["lat","mid"],["dPost","trap","bi"]];
-{const CURL=["ez","ham","curldb","curlc","revcurl"];CURL.forEach(k=>{VAR[k]=CURL.filter(x=>x!==k)})}
-Object.assign(ALIAS,{rowm:"rown",rowsu:"rowps",pullpr:"pull",pullsu:"pull",pullcl:"pull",cruz:"pullw",borsu:"bor",hackn:"legp",legh:"legp",calfh:"calf",rflym:"rfly",lysr:"rfly",frpol:"fr",lcs1:"lcurl",elevd:"lfly",elevm:"lfly",sq:"dbp",pecm:"fly",skull:"ovx",ovx:null,rot:"wristf"});
+{const CURL=["ez","ham","curldb","curlc","revcurl","prea"];CURL.forEach(k=>{VAR[k]=CURL.filter(x=>x!==k)})}
+Object.assign(ALIAS,{rowm:"rown",rowsu:"rowps",pullpr:"pull",pullsu:"pull",pullcl:"pull",cruz:"pullw",borsu:"bor",hackn:"legp",legh:"legp",calfh:"calf",rflym:"rfly",lysr:"rfly",frpol:"fr",lcs1:"lcurl",incfly:"lfly",milb:"mil",tbar:"rown",elevd:"lfly",elevm:"lfly",sq:"dbp",pecm:"fly",skull:"ovx",ovx:null,rot:"wristf"});
 delete ALIAS.ovx;delete ALIAS.rowcab;
-for(const k in ZC){if(ZC[k][1].split(" ").includes("skull"))ZC[k][1]+=" ovx"}
+for(const k in ZC){const l=ZC[k][1].split(" ");for(const [a,b] of [["skull","ovx"],["ez","prea"],["dfly","incfly"],["mil","milb"],["rown","tbar"]])if(l.includes(a))ZC[k][1]+=" "+b}
 EXG.ovx=EXG.ovx||["elbow"];
 function vidLink(id){const q=encodeURIComponent((ENN[id]||E[id][0])+(S.set.lang==="es"?" técnica":" proper form"));return`<div class="mu" style="margin:6px 0"><a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener" style="color:var(--ac)">▶ Ver videos de este ejercicio</a></div>`}
 
@@ -811,9 +824,9 @@ function dayF(m){const n=(PLANS[m]||[]).filter(x=>!XS(x.id)).length;return Math.
 const rotOn=()=>S.set.rot==="1";
 function lastDone(){const t=iso(),o={};for(let i=S.hist.length-1;i>=0;i--){const h=S.hist[i];if(h.date===t)continue;const d=daysAgo(h.date);for(const id in (h.ex||{})){if(o[id]==null||d<o[id])o[id]=d}}return o}
 const focal=id=>(MUS[id]&&MUS[id][0]&&MUS[id][0][0])||null;
-const EQX={},ROTNO=["ext","upr","shrug","bss","calf"],PROT=new Set(["lat","latc","lyside","shrug"]);
-function eqv(id){const f=focal(id),x=EQX[id]||[];if(!f&&!x.length)return[];return altsOf(id).filter(c=>((f&&focal(c)===f)||x.includes(c))&&tier(c)<=tier(id)&&exPain(c).p<4)}
-const BKLINK={"incline-db-press":"incl","bench-press":"bench","cable-fly":"fly","seated-cable-row":"rown","ez-bar-curl":"ez","hammer-curl":"ham","skull-crusher":"skull","leg-extension":"ext","hip-thrust":"thrust","squat":"squat","leg-press":"legp","romanian-deadlift":"rdl","seated-leg-curl":"scurl","leg-curl":"lcurl","hip-abduction":"abd","hip-adduction":"add","standing-calf-raise":"calf","chest-press-machine":"benchm","chest-supported-machine-row":"rowm","face-pull":"facep","cable-curl":"curlc","db-lunge":"lunge","glute-bridge":"bridge","dumbbell-romanian-deadlift":"rdldb","machine-shoulder-press":"milm","seated-calf-raise":"calfs","dumbbell-shoulder-press":"mil","incline-bench-press":"inclb","wide-grip-pull-ups":"pullw","close-grip-bench-press":"cgp","arnold-press":"arnold","dragon-flag":"drag","dumbbell-side-bend":"sbend","bulgarian-split-squat":"bss","side-lying-lateral-raise":"lyside","close-grip-lat-pulldown":"pullcl","machine-reverse-fly":"rflym","standing-hip-abduction":"abdp","banded-standing-hip-adduction":"addp","ab-wheel-rollout":"roll","decline-crunch":"dcr","nordic-hamstring-curl":"nord","hack-squat":"hackn","horizontal-leg-press":"legh","cable-lateral-raise":"latc","single-leg-calf-raise":"calfdb","lateral-raise":"lat","db-fly":"dfly","db-bench-press":"dbp","dumbbell-front-raise":"fr","tricep-pushdown":"push","machine-chest-fly":"pecm","dumbbell-upright-row":"upr","db-shrug":"shrug","pull-up":"pullup"};
+const EQX={fly:["incfly"]},ROTX={incl:["elevd","incfly","rincl"],bench:["sq"],pull:["cruz"],mil:["fr"]},ROTNO=["ext","upr","shrug","bss","calf"],PROT=new Set(["lat","latc","lyside","shrug"]);
+function eqv(id){const f=focal(id),x=EQX[id]||[];if(!f&&!x.length)return[];return altsOf(id).filter(c=>((f&&focal(c)===f)||x.includes(c))&&!(ROTX[id]||[]).includes(c)&&tier(c)<=tier(id)&&exPain(c).p<4)}
+const BKLINK={"preacher-curl":"prea","incline-dumbbell-fly":"incfly","seated-barbell-overhead-press":"milb","incline-db-press":"incl","bench-press":"bench","cable-fly":"fly","seated-cable-row":"rown","ez-bar-curl":"ez","hammer-curl":"ham","skull-crusher":"skull","leg-extension":"ext","hip-thrust":"thrust","squat":"squat","leg-press":"legp","romanian-deadlift":"rdl","seated-leg-curl":"scurl","leg-curl":"lcurl","hip-abduction":"abd","hip-adduction":"add","standing-calf-raise":"calf","chest-press-machine":"benchm","chest-supported-machine-row":"rowm","face-pull":"facep","cable-curl":"curlc","db-lunge":"lunge","glute-bridge":"bridge","dumbbell-romanian-deadlift":"rdldb","machine-shoulder-press":"milm","seated-calf-raise":"calfs","dumbbell-shoulder-press":"mil","incline-bench-press":"inclb","wide-grip-pull-ups":"pullw","close-grip-bench-press":"cgp","arnold-press":"arnold","dragon-flag":"drag","dumbbell-side-bend":"sbend","bulgarian-split-squat":"bss","side-lying-lateral-raise":"lyside","close-grip-lat-pulldown":"pullcl","machine-reverse-fly":"rflym","standing-hip-abduction":"abdp","banded-standing-hip-adduction":"addp","ab-wheel-rollout":"roll","decline-crunch":"dcr","nordic-hamstring-curl":"nord","hack-squat":"hackn","horizontal-leg-press":"legh","cable-lateral-raise":"latc","single-leg-calf-raise":"calfdb","lateral-raise":"lat","db-fly":"dfly","db-bench-press":"dbp","dumbbell-front-raise":"fr","tricep-pushdown":"push","machine-chest-fly":"pecm","dumbbell-upright-row":"upr","db-shrug":"shrug","pull-up":"pullup"};
 const UXG={pectoralis_major:"Pecho",latissimus_dorsi:"Espalda",rhomboids:"Espalda",erector_spinae:"Espalda",trapezius:"Trapecio",anterior_deltoid:"Hombro anterior",lateral_deltoid:"Hombro lateral",posterior_deltoid:"Hombro posterior",biceps_brachii:"Bíceps",brachialis:"Bíceps",triceps_brachii:"Tríceps",quadriceps:"Cuádriceps",hamstrings:"Isquios",gluteus_maximus:"Glúteo",gluteus_medius:"Glúteo",adductors:"Cadera (abd/aductores)",abductors:"Cadera (abd/aductores)",hip_flexors:"Cadera (abd/aductores)",gastrocnemius:"Pantorrilla",soleus:"Pantorrilla",rectus_abdominis:"Abdomen",transverse_abdominis:"Abdomen",obliques:"Abdomen",forearm_flexors:"Agarre",forearm_extensors:"Agarre",brachioradialis:"Agarre"};
 function uxDerive(x){const n=x.en.toLowerCase(),inc=/incline/.test(n),dec=/decline/.test(n),fly=/\bfly\b|flye|crossover|pec deck/.test(n),pm=x.pm,sm=x.sm;
  const mc=(m)=>({pectoralis_major:inc?["pecU"]:dec?["pecL"]:["pecL","pecU"],latissimus_dorsi:["lat"],rhomboids:["mid"],erector_spinae:["lowb"],trapezius:["trap"],anterior_deltoid:["dAnt"],lateral_deltoid:["dLat"],posterior_deltoid:["dPost"],biceps_brachii:["bi"],brachialis:["bi"],triceps_brachii:["tri"],quadriceps:["quad"],hamstrings:["ham"],gluteus_maximus:["glu"],gluteus_medius:["glm"],adductors:["add"],abductors:["glm"],gastrocnemius:["calf"],soleus:["calf"],rectus_abdominis:["abs"],transverse_abdominis:["abs"],obliques:["obl"],forearm_flexors:["fore"],forearm_extensors:["fore"],brachioradialis:["fore"]}[m]||[]);
@@ -1355,10 +1368,10 @@ function bkLinkBox(x,l){if(S.gone&&S.gone[l])return`<div class="card">${bkL("Lo 
  if(BKF.goneAsk===x.id){const w=goneWhere(l);return`<div class="card"><b>${bkL("Devolver al banco","Return to the bank")}</b><div class="mu" style="margin:6px 0">${w.length?bkL("Se quitará de: ","It will be removed from: ")+esc(w.join(", "))+".":bkL("No está en ninguna sesión.","It isn't in any session.")} ${bkL("Tu historial se conserva.","Your history is kept.")}</div><div class="row"><button class="pri" data-bk="gone-ok">${bkL("Devolver","Return")}</button><button data-bk="gone-no">${bkL("Cancelar","Cancel")}</button></div></div>`}
  return`<div class="card">✓ ${bkL("Ya lo tienes en tu app como","You already have it in your app as")} «${esc(E[l][0])}». ${bkL("No se duplica.","Not duplicated.")}<div class="row" style="margin-top:6px"><button data-bk="gone">${bkL("Devolver al banco","Return to the bank")}</button></div></div>`}
 
-function planOf1(m){const p=planOfC(m);if(!rotOn()||m==="S6")return p;const ld=lastDone();
+function planOf1(m){const p=planOfC(m);if(!rotOn())return p;const ld=lastDone();
  return p.map(s=>{if(XS(s.id))return s;const used=new Set(s.x),rb={},mp={};
   const leg=isLegS(s.x),x=s.x.map(id=>{if(ROTNO.includes(id)||(id==="calf"&&leg)||(id==="mil"&&!S.set.mil)||!rotG(grpId(id)))return id;let best=id,bd=ld[id]==null?9999:ld[id];
-   for(const c of eqv(id)){if(used.has(c)||ROTNO.includes(c))continue;const d=ld[c]==null?9999:ld[c];if(d>bd){best=c;bd=d}}
+   for(const c of eqv(id)){if(used.has(c)||ROTNO.includes(c)||c==="mil"&&!S.set.mil)continue;const d=ld[c]==null?9999:ld[c];if(d>bd){best=c;bd=d}}
    if(best!==id){used.add(best);rb[best]=id;mp[id]=best}return best});
   if(!Object.keys(rb).length)return s;
   return Object.assign({},s,{x,rb,au:(s.au||[]).map(i=>mp[i]||i)})})}
@@ -1838,25 +1851,29 @@ const ABS=[
 {n:"Plancha de 7",en:"Plank 7",k:"r",v:10,d:"En plancha sobre las manos: rodilla al pecho, cruza hacia el pecho contrario, vuelve y sube la cadera; alterna las piernas. 5 por pierna (10 en total)."},
 {n:"Abdominal Gotenks",en:"Gotenks crunch",k:"r",v:10,d:"En cada repetición los brazos se lanzan hacia el lado contrario, como la pose de Gotenks. 10 repeticiones."}];
 const ABMB=[[["abl"],["abt"]],[["abl"],["abt"]],[["abz"],["abl"]],[["obz"],["abz"]],[["abt"],["obz"]],[["abz"],["obz"]]];
-const VZ={"Reverse crunch":[["abl"],["abt"]],"Iso reverse crunch":[["abl"],["abt"]],"Slow bicycle crunch":[["abz"],["obz"]],"Scissor kicks":[["abl"],["abt"]],"Classic crunch":[["abz"],[]],"Butterfly sit-up":[["abz"],["abl"]],"Bodyweight Russian twist":[["obz"],["abz"]],"Side plank":[["obz"],["abt"]],"Plank shoulder taps":[["abt"],["obz"]],"Dead bug":[["abt"],["abl"]],"V-up":[["abz","abl"],[]],"Cross-body crunch":[["abz"],["obz"]]};
+const VZ={"Reverse crunch":[["abl"],["abt"]],"Iso reverse crunch":[["abl"],["abt"]],"Slow bicycle crunch":[["abz"],["obz"]],"Scissor kicks":[["abl"],["abt"]],"Classic crunch":[["abz"],[]],"Butterfly sit-up":[["abz"],["abl"]],"Bodyweight Russian twist":[["obz"],["abz"]],"Side plank":[["obz"],["abt"]],"Plank shoulder taps":[["abt"],["obz"]],"Dead bug":[["abt"],["abl"]],"V-up":[["abz","abl"],[]],"Cross-body crunch":[["abz"],["obz"]],"Dragon flag":[["abl","abt"],["abz","obz"]],"Weighted decline crunch":[["abz"],["obz"]],"Dumbbell side bend":[["obz"],["abt"]],"Ab wheel rollout":[["abz","abt"],["abl","obz"]]};
 function abM(b,i,v){return v?(VZ[b.en]||ABMB[i]):ABMB[i]}
 function abZl(b,i,v){const m=abM(b,i,v),n=q=>LANGES()?ZI[q].es:ZI[q].en;return m[0].map(n).join(" · ")+(m[1].length?` <span style="opacity:.7">(${LANGES()?"apoyo":"support"}: ${m[1].map(n).join(" · ")})</span>`:"")}
 const ABDE=["Face up, legs straight: lift your hips until you are in a candle position, lower, and extend your legs forward without touching the floor. 10 reps.","Seated in a V: extend your legs forward and slightly to the side, bring them in, turn to the other side and repeat. 45 s set.","You come up pulling your knees in with your arms stretched overhead, like the sun rising; at the bottom your arms stay up. 10 reps.","Hands behind your head: touch one elbow to the opposite knee, alternating. 45 s set.","In a plank on your hands: knee to chest, cross toward the opposite chest, return and raise your hips; alternate legs. 5 per leg (10 total).","On each rep your arms are thrown to the opposite side, like the Gotenks pose. 10 reps."];
 const ABF=[
 [{n:"Reverse crunch",en:"Reverse crunch",k:"r",v:10,d:"Boca arriba, rodillas a 90°: sube la cadera del suelo llevando las rodillas hacia el pecho y baja lento, sin balancearte. 10 repeticiones.",de:"Face up, knees at 90°: lift your hips off the floor bringing your knees toward your chest and lower slowly, without swinging. 10 reps."},
- {n:"Reverse crunch isométrico",en:"Iso reverse crunch",k:"r",v:10,d:"Igual que el reverse crunch, pero arriba haces una pausa de 2 segundos y bajas muy lento. 10 repeticiones.",de:"Like the reverse crunch, but pause for 2 seconds at the top and lower very slowly. 10 reps."}],
+ {n:"Reverse crunch isométrico",en:"Iso reverse crunch",k:"r",v:10,d:"Igual que el reverse crunch, pero arriba haces una pausa de 2 segundos y bajas muy lento. 10 repeticiones.",de:"Like the reverse crunch, but pause for 2 seconds at the top and lower very slowly. 10 reps."},
+ {n:"Dragon flag",en:"Dragon flag",g:1,k:"r",v:6,d:"Acostado en una banca, agárrala por detrás de la cabeza: sube el cuerpo recto apoyado en la espalda alta y baja lento sin doblarte. Muy exigente: empieza con las rodillas dobladas. 6 repeticiones.",de:"Lying on a bench, grip it behind your head: raise your body straight, resting on your upper back, and lower slowly without bending. Very demanding: start with bent knees. 6 reps."}],
 [{n:"Bicicleta lenta",en:"Slow bicycle crunch",k:"t",v:45,d:"Boca arriba, manos en la nuca: lleva un codo hacia la rodilla contraria mientras estiras la otra pierna; alterna sin prisa. Serie de 45 s.",de:"Face up, hands behind your head: bring one elbow toward the opposite knee while extending the other leg; alternate without rushing. 45 s set."},
  {n:"Tijeras",en:"Scissor kicks",k:"t",v:45,d:"Boca arriba, lumbar pegada al suelo y piernas casi rectas: cruza una pierna sobre la otra alternando con control. Serie de 45 s.",de:"Face up, lower back pressed to the floor and legs almost straight: cross one leg over the other, alternating with control. 45 s set."}],
 [{n:"Crunch clásico",en:"Classic crunch",k:"r",v:10,d:"Boca arriba, rodillas dobladas: sube solo los hombros enrollando el tronco, aprieta arriba y baja lento. 10 repeticiones.",de:"Face up, knees bent: lift only your shoulders by curling your torso, squeeze at the top and lower slowly. 10 reps."},
- {n:"Abdominal mariposa",en:"Butterfly sit-up",k:"r",v:10,d:"Boca arriba, plantas de los pies juntas y rodillas abiertas: sube el tronco hasta sentarte y baja lento. 10 repeticiones.",de:"Face up, soles of your feet together and knees open: sit all the way up and lower slowly. 10 reps."}],
+ {n:"Abdominal mariposa",en:"Butterfly sit-up",k:"r",v:10,d:"Boca arriba, plantas de los pies juntas y rodillas abiertas: sube el tronco hasta sentarte y baja lento. 10 repeticiones.",de:"Face up, soles of your feet together and knees open: sit all the way up and lower slowly. 10 reps."},
+ {n:"Crunch declinado con peso",en:"Weighted decline crunch",g:1,k:"r",v:10,d:"En banco declinado con un disco contra el pecho: enrolla el tronco llevando las costillas hacia la pelvis y baja lento. 10 repeticiones.",de:"On a decline bench with a plate against your chest: curl your torso bringing your ribs toward your pelvis and lower slowly. 10 reps."}],
 [{n:"Giro ruso sin peso",en:"Bodyweight Russian twist",k:"t",v:45,d:"Sentado con el tronco inclinado hacia atrás y los pies apoyados o elevados: gira el tronco de lado a lado. Serie de 45 s.",de:"Seated with your torso leaning back and your feet on the floor or raised: rotate your torso from side to side. 45 s set."},
- {n:"Plancha lateral",en:"Side plank",k:"t",v:45,d:"De lado sobre el antebrazo, cuerpo en línea recta y cadera arriba; a mitad de la serie cambia de lado. Serie de 45 s.",de:"On your side on your forearm, body in a straight line and hips up; switch sides halfway through. 45 s set."}],
+ {n:"Plancha lateral",en:"Side plank",k:"t",v:45,d:"De lado sobre el antebrazo, cuerpo en línea recta y cadera arriba; a mitad de la serie cambia de lado. Serie de 45 s.",de:"On your side on your forearm, body in a straight line and hips up; switch sides halfway through. 45 s set."},
+ {n:"Flexión lateral con mancuerna",en:"Dumbbell side bend",g:1,k:"r",v:10,d:"De pie con una mancuerna en una mano: inclina el tronco hacia ese lado y vuelve a la vertical, sin girar. 10 por lado.",de:"Standing with a dumbbell in one hand: bend your torso to that side and return to upright, without rotating. 10 per side."}],
 [{n:"Plancha con toque de hombro",en:"Plank shoulder taps",k:"r",v:10,d:"En plancha sobre las manos, pies abiertos al ancho de hombros: toca el hombro contrario con la mano sin girar la cadera. 5 por lado (10 en total).",de:"In a plank on your hands, feet shoulder-width apart: tap the opposite shoulder with your hand without rotating your hips. 5 per side (10 total)."},
- {n:"Dead bug",en:"Dead bug",k:"r",v:10,d:"Boca arriba, brazos al techo y rodillas a 90°: baja un brazo y la pierna contraria sin despegar la lumbar, vuelve y alterna. 5 por lado (10 en total).",de:"Face up, arms toward the ceiling and knees at 90°: lower one arm and the opposite leg without lifting your lower back, return and alternate. 5 per side (10 total)."}],
+ {n:"Dead bug",en:"Dead bug",k:"r",v:10,d:"Boca arriba, brazos al techo y rodillas a 90°: baja un brazo y la pierna contraria sin despegar la lumbar, vuelve y alterna. 5 por lado (10 en total).",de:"Face up, arms toward the ceiling and knees at 90°: lower one arm and the opposite leg without lifting your lower back, return and alternate. 5 per side (10 total)."},
+ {n:"Rueda abdominal",en:"Ab wheel rollout",g:1,k:"r",v:8,d:"De rodillas o de pie, empuja la rueda hacia delante con el abdomen firme, sin hundir la lumbar, y vuelve. 8 repeticiones.",de:"From your knees or standing, roll the wheel forward with your abs braced, without letting your lower back sag, and return. 8 reps."}],
 [{n:"V-up",en:"V-up",k:"r",v:10,d:"Boca arriba con los brazos estirados atrás: sube tronco y piernas a la vez hasta tocar las puntas de los pies y baja con control. 10 repeticiones.",de:"Face up with your arms stretched behind you: lift your torso and legs together until you touch your toes and lower with control. 10 reps."},
  {n:"Crunch cruzado",en:"Cross-body crunch",k:"r",v:10,d:"Boca arriba, manos en la nuca: sube y gira llevando el codo hacia la rodilla contraria; alterna. 10 repeticiones.",de:"Face up, hands behind your head: curl up and rotate bringing your elbow toward the opposite knee; alternate. 10 reps."}]];
 function abBlk(i){const v=(AB&&AB.alt?AB.alt[i]:0)||0;return v===0?ABS[i]:Object.assign({},ABS[i],ABF[i][v-1])}
-function abPick(i){return rotG("Abdomen")?(S.absRot||0)%(1+ABF[i].length):0}
+function abPick(i){return rotG("Abdomen")?(S.absRot||0)%(1+ABF[i].filter(x=>!x.g).length):0}
 function abDesc(b,i){return LANGES()?b.d:(b.de||ABDE[i]||b.d)}
 
 const ABJ=["Lower Ab Spikes","Seated Knee Tuck Drags","Sunrise Situps","Seated High Twists","Backwards 7's","Power Ups"];
@@ -2641,6 +2658,7 @@ ${al("o",adv)}</div>
 ${sfe(chartsCard,"Gráficas")}
 ${sfe(trendCard,"Tendencias")}`}
 const CHLOG=[
+["3.27.0","24 dic","Tu F1 del gym completa las opciones: curl predicador, aperturas inclinadas con mancuernas, press de hombro con barra y remo en T con pecho apoyado, que también rotan. La rutina estilo Shuru ya rota, y sus ejercicios sueltos aparecen como opción en las demás: press inclinado inverso, press con mancuerna apretada, elevación con disco, dominada en cruz y elevación frontal. Los de abdomen con equipo salen en «Otra variante». 26 ejercicios de casa estrenan dibujo propio, y la elevación en T ahora se entiende.","Your gym F1 fills in the options: preacher curl, incline dumbbell fly, barbell shoulder press and chest-supported T-bar row, which also rotate. The Shuru-style routine now rotates, and its one-off exercises show up as options in the others: reverse-grip incline press, squeeze press, plate raise, crucifix pull-up and front raise. The ab exercises that need equipment are under «Another variant». 26 home exercises get their own drawings, and the T raise is now easy to follow."],
 ["3.25.0","24 dic","Versión en casa: espalda, bíceps y hombro posterior ya tienen opciones sin equipo (remo bajo la mesa, remo y curl con toalla, elevación en T). Las opciones con banda y barra siguen primero si las marcas. 11 ejercicios de casa estrenan dibujo propio, y en el gimnasio: press plano, extensión de cuádriceps, hip thrust, sentadilla y remo en polea supino.","Home version: back, biceps and rear delts now have no-equipment options (table row, towel row and curl, T raise). Band and bar options still come first if you tick them. 11 home exercises get their own drawings, and at the gym: flat press, leg extension, hip thrust, squat and underhand cable row."],
 ["3.24.0","24 dic","Primeros 13 ejercicios con dibujos propios, con inicio y final: press inclinado en máquina, con mancuernas y con barra, press plano, aperturas en polea, elevaciones laterales, los dos remos en polea sentado, jalón en V, fly invertido, curl con barra EZ, curl martillo y pushdown.","First 13 exercises with our own drawings, showing start and end: incline press on the machine, with dumbbells and with a barbell, flat press, cable flyes, lateral raises, both seated cable rows, V-bar pulldown, reverse fly, EZ-bar curl, hammer curl and pushdown."],
 ["3.23.1","24 dic","Las divisiones entre cabezas de pecho, bíceps, tríceps y glúteo medio siguen la anatomía, también en el mapa de cada ejercicio. En Prioridad por zona, los músculos vecinos salen enteros.","The divisions between the heads of the chest, biceps, triceps and glute med now follow anatomy, also in each exercise's map. In Per-zone priority, neighboring muscles are shown whole."],
@@ -3186,6 +3204,7 @@ try{new MutationObserver(()=>iconize()).observe(document.body,{childList:true,su
 (()=>{const mk=(a,v)=>{if(E[a]&&!MZ[a])MZ[a]=v};
  mk("elevd",[["pS"],["pM","hA"]]);mk("elevm",[["pS"],["pM","hA"]]);mk("sq",[["pN","pM"],["pS","tLa"]]);
  mk("farm",[["fF"],["tr"]]);mk("wristf",[["fF"],[]]);mk("wriste",[["fE"],[]]);mk("rot",[["fF","fE"],[]]);mk("tib",[["tz"],[]]);mk("bext",[["eL"],["gG"]]);mk("bird",[["eL"],["gG","abt"]]);
+ mk("prea",[["bC","bL"],["bR"]]);mk("incfly",[["pS"],["pM","pN"]]);mk("milb",[["hA"],["hL"]]);mk("tbar",[["eM"],["eD"]]);
  mk("dcr",[["abz"],["obz"]]);mk("roll",[["abz","abt"],["abl","obz"]]);mk("drag",[["abl","abt"],["abz","obz"]]);mk("sbend",[["obz"],["abt"]])})();
 (()=>{if(typeof RZ!=="undefined"){RZ.abs=["abz"];RZ.obl=["obz"];RZ.fore=["fF","fE"]}})();
 
