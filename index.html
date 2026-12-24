@@ -507,7 +507,7 @@ Object.assign(F,{c1797094620307:["Avena con proteína","g",413,14,71,10],c179770
 const FD=id=>(S.over||{})[id]||F[id]||(S.custom||{})[id];
 const OT={flu:"gripe o resfriado",throat:"dolor de garganta",cough:"tos o congestión",fever:"fiebre o escalofríos",sore:"agujetas",headache:"dolor de cabeza leve (sin mareo)",photo:"molesta la luz o el ruido",neck:"cuello o trapecios muy tensos",back:"dolor lumbar",shoulder:"dolor de hombro",sick:"malestar general",dehyd:"poca agua hoy",alc:"alcohol anoche",caf:"mucha cafeína",skip:"salté comidas"};
 const GI={bloat:"hinchazón",reflux:"acidez o reflujo",nausea:"náuseas",gas:"gases o cólicos",constip:"estreñimiento",diarrhea:"diarrea"};
-const VER="v3.25.0";const XS=id=>id==="XT"||id==="XF";
+const VER="v3.26.0";const XS=id=>id==="XT"||id==="XF";
 const DEF={set:{unit:"kg",mode:"F2",mil:true,scheme:{},age:"",h:"",w:"",kT:2450,kR:2250,prot:155,fat:70,am:"auto",goal:"recomp",days:[],lang:(/^es/i.test(navigator.language||"")?"es":"en"),theme:"lima",keepMonths:6,rmode:"warn",lastTrain:"",normMin:120,legMin:150,
  times:{wake:"",bf:"",snack:"",lunch:"",pre:"",gym:"",dinner:"",wind:""}},
  zones:[],cp:{},meals:{bf:[],snack:[],lunch:[],pre:[]},tw:null,sw:null,pri:{},custom:{},over:{},food:{},hist:[],body:[],check:{},live:null,absLog:[],aura:"",sum:{},cau:null,epi:[],tier:{},rest:{}};
@@ -540,8 +540,12 @@ const futureDate=s=>!!s&&new Date(s+"T12:00")>new Date(iso()+"T12:00");
 const nDay=n=>n+(LANGES()?(n===1?" día":" días"):n===1?" day":" days");
 const agoTxt=s=>{if(!s)return"";if(futureDate(s))return"⚠️ Fecha futura: se ignora";const d=daysAgo(s);return LANGES()?(d===0?"hoy":"hace "+nDay(d)):d===0?"today":nDay(d)+" ago"};
 const num2=s=>{const v=parseFloat(String(s).replace(",","."));return isFinite(v)?v:0};
-const CK0=()=>({sleep:"",head:false,aura:false,sore:false,train:null,mood:"",stress:"",energy:"",note:"",gi:{},ot:{},pain:{}});
+const CK0=()=>({sleep:"",bed:"",asleep:"",woke:"",nap:"",head:false,aura:false,sore:false,train:null,mood:"",stress:"",energy:"",note:"",gi:{},ot:{},pain:{}});
 const chk=()=>{const k=iso();const c=S.check[k]=Object.assign(CK0(),S.check[k]||{});if(!c.gi)c.gi={};if(!c.ot)c.ot={};if(!c.pain)c.pain={};return c};
+/* sueño: c.sleep son las horas de la noche (escritas, o calculadas con c.asleep y c.woke) y c.nap la siesta en minutos. slpH da el total, o null si no hay dato */
+const slpH=c=>c&&c.sleep!==""&&c.sleep!=null&&isFinite(+c.sleep)?Math.round((+c.sleep+(+c.nap||0)/60)*10)/10:null;
+const hmDif=(a,b)=>{const m=t=>+t.slice(0,2)*60+ +t.slice(3,5);return(m(b)-m(a)+1440)%1440};
+const slpCalc=c=>{if(!c.asleep||!c.woke)return null;const m=hmDif(c.asleep,c.woke);return m>0&&m<=960?Math.round(m/6)/10:null};
 const lastDate=()=>{const h=S.hist.filter(x=>!XS(x.sid));return h.length?h[h.length-1].date:S.set.lastTrain};
 if(futureDate(S.aura))S.aura="";if(futureDate(S.set.lastTrain))S.set.lastTrain="";if(futureDate(S.set.lastLeg))S.set.lastLeg="";
 const R=Math.round;
@@ -592,7 +596,7 @@ function readiness(){
  if(last&&gap<=7&&last.level>0&&last.level-1>L){L=last.level-1;why.push("Estás en rampa de regreso: subes un escalón por sesión.")}
  let extra=0;
  if(aur!==null&&aur<=10){L=Math.max(L,2);why.push("Episodio reciente (≤10 días).")}
- if(c.sleep!==""&&+c.sleep<6){extra++;why.push("Dormiste menos de 6 h.")}
+ if((slpH(c)??9)<6){extra++;why.push("Dormiste menos de 6 h.")}
  if(last&&last.head&&gap<=10){extra++;why.push("La última sesión tuvo síntomas en la cabeza.")}
  const gi=Object.keys(c.gi||{}).filter(k=>c.gi[k]),strong=gi.includes("nausea")||gi.includes("diarrhea");
  if(strong){extra++;why.push("Síntomas digestivos fuertes ("+gi.map(k=>GI[k]).join(", ")+"): hidrátate y haz una sesión ligera.")}
@@ -798,8 +802,26 @@ function dayFuelHtml(){if(fuelGate())return"";const d=dayFuel(),L=(a,b)=>LANGES(
  if(d.first){const lowY=d.yk!=null&&d.yk<d.k*.6;return nota(lowY?"a":"k","🍽",L("Aún no has comido hoy","You haven't eaten yet today"),{s:lowY?L("Y ayer comiste poco: come algo antes, o haz una serie menos","And you ate little yesterday: eat first, or do one set fewer"):L("Vale entrenar así: suave, con agua, y para si te mareas","Fine to train like this: go easy, bring water, stop if dizzy")})}
  if(d.low)return nota(d.low===2?"r":"a","🍽",d.low===2?L("Has comido muy poco hoy","You've eaten very little today"):L("Vas corto de comida","You're a bit low on food"),{s:dayKc(d)+". "+L("Haz una serie menos por ejercicio","Do one set fewer per exercise"),a:foodBtn(),m:L("Un snack antes de entrenar ayuda, pero no compensa el día. Mejor una sesión más suave y sin llegar al fallo.","A snack before training helps, but doesn't make up for the day. Better an easier session, no failure.")});
  return d.sh>=.15&&d.e?`<div class="mu" style="margin:6px 0">✓ ${L("Comida al día para la hora que es","Food on track for this time")} (${d.e} / ~${d.x} kcal)</div>`:""}
-const fuelGate=()=>{if(S.live)return null;const f=fuel();return f.col==="r"?f:null};
+/* ¿se puede empezar hoy? Decide desde temprano con el sueño y con lo que se comió ayer. Los topes están aquí:
+   sueño (con siesta) bajo SLP0 bloquea; bajo SLP1 solo baja la carga, y bloquea si además ayer se comió menos de YLOW de la meta.
+   k: sleep · ask (ayer sin registro: se pregunta) · yfood (ayer muy poco y hoy nada) · food (el de siempre, por horas sin comer) */
+const SLP0=4,SLP1=6,YLOW=.5;
+/* ayer: "low" muy poco · "ok" · "?" sin registro y sin responder. «No contar» y el día antes del primer uso valen como "ok" */
+function yFood(){const y=isoAdd(iso(),-1);if((S.nofood&&S.nofood[y])||y<(S.born||""))return"ok";
+ if((S.food[y]||[]).some(e=>Object.keys(e.items||{}).length))return sum(dayItems(y)).k<target().k*YLOW?"low":"ok";
+ return chk().yf==="low"?"low":"?"}
+const fuelGate=()=>{if(S.live)return null;const h=slpH(chk()),y=yFood(),sh=h!=null&&h<SLP1;
+ if(h!=null&&h<SLP0)return{k:"sleep",h,to:SLP0};
+ if(sh&&y==="low")return{k:"sleep",h,to:SLP1,y};
+ if(sh&&y==="?")return{k:"ask"};
+ const f=fuel();if(f.hs===null&&y==="low")return{...f,k:"yfood"};
+ if(f.col==="r")return{...f,k:"food"};
+ return f.hs===null&&y==="?"?{k:"ask"}:null};
 function gateHtml(){const f=fuelGate();if(!f)return"";const L=(a,b)=>LANGES()?a:b,d=dayFuel();
+ if(f.k==="sleep"){const m=Math.ceil((f.to-f.h)*12-1e-6)*5,q=m<60?m+" min":Math.floor(m/60)+" h"+(m%60?" "+m%60+" min":"");
+  return nota("r","😴",L("Hoy descansa: dormiste muy poco","Rest today: you slept too little"),{s:L(`Van ${f.h} h${f.y?" y ayer comiste muy poco":""}. Con ${q} de siesta se abre Empezar.`,`${f.h} h so far${f.y?", and you ate very little yesterday":""}. A ${q} nap opens Start.`),a:`<button class="nta" data-a="nap">${L("Siesta","Nap")}</button>`})}
+ if(f.k==="ask")return nota("a","🍽",L("¿Ayer comiste normal?","Did you eat normally yesterday?"),{s:L("No hay nada registrado. Responde para abrir Empezar.","Nothing was logged. Answer to open Start."),a:`<button class="nta" data-a="yf" data-v="ok">${L("Sí","Yes")}</button><button class="nta" data-a="yf" data-v="low">${L("Poco","Little")}</button>`});
+ if(f.k==="yfood")return nota("r","🍽",L("Come algo antes de empezar","Eat something before you start"),{s:L("Ayer comiste muy poco y hoy aún nada. Empezar se abre al registrarlo.","You ate very little yesterday and nothing yet today. Start opens once you log it."),a:foodBtn(),m:L("Con 30-40 g de carbohidratos basta: banano, arepa, pan, arroz o avena. Si lo de ayer quedó incompleto, complétalo en Comida, Otros días, o márcalo «No contar».","30-40 g of carbs is enough: banana, arepa, bread, rice or oats. If yesterday's log is incomplete, finish it in Food, Other days, or mark it «Don't count».")});
  return nota("r","🍽",L("Come algo antes de empezar","Eat something before you start"),{s:`${f.tx} ${L("Empezar se abre al registrarlo.","Start opens once you log it.")}`,a:foodBtn(),m:L("Con 30-40 g de carbohidratos basta: banano, arepa, pan, arroz o avena."+(f.legT?" Hoy toca pierna, donde el mareo suele pegar más.":""),"30-40 g of carbs is enough: banana, arepa, bread, rice or oats."+(f.legT?" It's leg day, when dizziness tends to hit harder.":""))+(d.low?" "+L("Llevas ","You've had ")+dayKc(d)+". "+L("Eso no compensa el día: haz también una serie menos por ejercicio y sin llegar al fallo.","That doesn't make up for the day: also do one set fewer per exercise and no failure."):"")})}
 function fuelCard(){const f=fuel(),L=(a,b)=>LANGES()?a:b,adv={g:"Buen combustible para entrenar.",y:"Come algo con carbohidratos 30–60 min antes (fruta, arroz, pan, avena)"+(f.legT?", sobre todo hoy que toca pierna":"")+".",r:"Mejor comer algo con carbohidratos y esperar 30–45 min antes de empezar"+(f.legT?" (hoy toca pierna, donde el mareo suele pegar más)":"")+"."}[f.col];
  const ep=(S.epi||[]).filter(e=>e.fuel&&e.fuel.hs!=null),pat=ep.length>=3?`<div style="margin-top:4px">En tus ${ep.length} episodios de mareo registrados pasaron en promedio ~${R(ep.reduce((a,e)=>a+e.fuel.hs,0)/ep.length)} h desde la última comida y ~${R(ep.reduce((a,e)=>a+e.fuel.c,0)/ep.length)} g de carbohidratos en las 4 h previas.</div>`:"";
@@ -1151,7 +1173,7 @@ function rebuildWeek(m,p,pend,K,ws,fs,alt){
   out[b.s.id]=Object.assign({},b.s,{x:L.map(i=>i.id),ns,from,ad:ex.map(i=>i.id),n:(nl>=2&&nu>=2)||K===1?"Full body":b.s.n,n0:b.s.n})}
  {const fb=p.filter(x=>out[x.id]&&out[x.id].n==="Full body").map(x=>out[x.id]);if(fb.length>1)fb.forEach((x,i)=>x.n="Full body "+"ABCDEF"[i])}
  return{out,P:best.P}}
-function weekCap(){const dd=i=>{const d=new Date();d.setDate(d.getDate()-i);return iso(d)};const sl=[0,1,2].filter(i=>{const c=S.check[dd(i)];return c&&c.sleep!==""&&c.sleep!=null&&+c.sleep<6}).length;const r=recentFoodV();let fd=false;if(r.length>=3){const k=r.reduce((a,x)=>a+x.k,0)/r.length,p=r.reduce((a,x)=>a+x.p,0)/r.length;fd=p<S.set.prot*.75||k<S.set.kR-500}const w=[];if(sl>=2)w.push("poco sueño");if(fd)w.push("poca comida");return{n:w.length?1:0,why:w}}
+function weekCap(){const dd=i=>{const d=new Date();d.setDate(d.getDate()-i);return iso(d)};const sl=[0,1,2].filter(i=>{const c=S.check[dd(i)];return(slpH(c)??9)<6}).length;const r=recentFoodV();let fd=false;if(r.length>=3){const k=r.reduce((a,x)=>a+x.k,0)/r.length,p=r.reduce((a,x)=>a+x.p,0)/r.length;fd=p<S.set.prot*.75||k<S.set.kR-500}const w=[];if(sl>=2)w.push("poco sueño");if(fd)w.push("poca comida");return{n:w.length?1:0,why:w}}
 /* cuánto queda por debajo del mínimo en la semana final: [grupos en cero, falta de tus prioridades] */
 function wkShort(m,r){const T={},ws=wkStart(),ad=(id,n)=>{const w=gw(id);for(const g in w)T[g]=(T[g]||0)+n*w[g]};for(const h of S.hist)if(h.date>=ws)for(const id in (h.ex||{}))ad(id,h.ex[id].sets||(h.ex[id].total?3:0));
  const dn=new Set(S.hist.filter(h=>h.date>=ws&&h.mode===m&&!h.aborted).map(h=>h.sid));for(const s of r)if(!XS(s.id)&&!s.cut&&!dn.has(s.id))s.x.forEach(id=>ad(id,setsOf(id,s)));
@@ -1688,7 +1710,7 @@ function progList(){
   else if(c&&a.w===b.w&&b.w===c.w&&!timed&&+a.reps>0&&+a.reps<=+c.reps&&+a.reps<top)
    {const nw=R(a.w*.9*2)/2;out.push({w:pw,id,nw,t:`<b>${nm}</b>: mismo peso y mismas repeticiones en 3 sesiones con ${a.w}${u}. Mantén el peso una semana y revisa sueño y proteína, o baja 10 %: <b>${nw}${u}</b>.`})}
  }
- const sl=[];for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);const c=S.check[iso(d)];if(c&&c.sleep!==""&&+c.sleep<6)sl.push(1)}
+ const sl=[];for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);const c=S.check[iso(d)];if((slpH(c)??9)<6)sl.push(1)}
  if(sl.length>=3)out.push({w:9,t:`<b>Recuperación:</b> Dormiste menos de 6 h en 3 o más de los últimos 7 días. Esta semana prioriza descanso: una serie menos por ejercicio no te hará perder nada.`});
  if(S.hist.filter(h=>h.aborted&&daysAgo(h.date)<=14).length>=2)out.push({w:8,t:`<b>Recuperación:</b> Dos sesiones cortadas en 14 días. Si se repite, baja el volumen una semana y revisa el sueño.`});
  return out.sort((x,y)=>y.w-x.w)}
@@ -2067,12 +2089,16 @@ function symSum(c){const L=["","leve","moderado","fuerte"],o=[];
  Object.keys(c.gi||{}).forEach(k=>{const v=SL(c.gi[k]);if(v)o.push(GI[k][0].toUpperCase()+GI[k].slice(1)+" · "+L[v])});
  S.zones.forEach(z=>{const v=pv(iso(),z.id);if(v>0)o.push(z.n+" "+v+"/10")});
  return o.length?`<div class="row" style="margin:6px 0">${o.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>`:`<div class="mu" style="margin:6px 0">Hoy: sin síntomas.</div>`}
+function sleepBox(c){const L=(a,b)=>LANGES()?a:b,h=slpH(c),lat=c.bed&&c.asleep?hmDif(c.bed,c.asleep):null,bad=c.asleep&&c.woke&&slpCalc(c)==null,
+ tm=(k,l)=>`<label>${l}<input type="time" data-c="${k}" value="${esc(c[k])}"></label>`,
+ inf=[bad?L("Revisa las horas: no cuadran","Check the times: they don't add up"):"",lat!=null&&lat<=360?L(`Tardaste ${lat} min en dormirte`,`It took you ${lat} min to fall asleep`):"",+c.nap>0&&h!=null?L(`Total con siesta: ${h} h`,`Total with nap: ${h} h`):""].filter(Boolean);
+ return`<div class="grid" id="slpbox">${tm("bed",L("Me acosté","Went to bed"))}${tm("asleep",L("Me dormí","Fell asleep"))}${tm("woke",L("Desperté","Woke up"))}<label>${L("Horas dormidas","Hours slept")}<input type="number" inputmode="decimal" step="0.1" min="0" max="16" data-c="sleep" value="${esc(c.sleep)}"></label><label>${L("Siesta (min)","Nap (min)")}<input type="number" inputmode="numeric" step="5" min="0" max="600" data-c="nap" value="${esc(c.nap)}"></label></div>${inf.length?`<div class="mu" style="margin-top:6px">${inf.join(" · ")}</div>`:""}`}
 function checkCard(){const c=chk();
  const sel=(k,l,o)=>`<label>${l}<select data-c="${k}"><option value="">–</option>${o.map((t,i)=>`<option value="${i+1}" ${String(c[k])===String(i+1)?"selected":""}>${i+1} · ${t}</option>`).join("")}</select></label>`;
  const gi=Object.keys(c.gi).filter(k=>c.gi[k]);
  const done0=!!(c.sleep||c.stress||c.mood||c.energy||c.aura||c.head);
- return`<details class="card" id="chkdet" ${done0?"":"open"}><summary><b>Chequeo de hoy</b> <span class="mu">· ${done0?(LANGES()?"hecho":"done")+(c.sleep?" · "+esc(c.sleep)+" h":""):(LANGES()?"pendiente":"pending")}</span></summary>
-<label>Horas dormidas<input type="number" inputmode="decimal" step="0.5" min="0" max="16" data-c="sleep" value="${esc(c.sleep)}"></label>
+ return`<details class="card" id="chkdet" ${done0?"":"open"}><summary><b>Chequeo de hoy</b> <span class="mu">· ${done0?(LANGES()?"hecho":"done")+(slpH(c)!=null?" · "+slpH(c)+" h":""):(LANGES()?"pendiente":"pending")}</span></summary>
+${sleepBox(c)}
 <div class="grid" style="margin-top:8px">${sel("stress","Estrés",["muy bajo","bajo","medio","alto","muy alto"])}${sel("mood","Ánimo",["muy mal","mal","normal","bien","muy bien"])}${sel("energy","Energía / ganas",["cero ganas","pocas","normal","buenas","con todo"])}</div>
 <h3>Cómo te sientes hoy</h3>
 <div class="mu">Marca solo lo que tengas. Si no tienes nada, no toques nada.</div>
@@ -2113,7 +2139,7 @@ function dizzyRisk(){
   if(hs>=3){add(hs>=4?2:1,"Llevas ~"+R(hs)+" h sin comer.","fast");food=true}
   const it={};for(const e of fl)if(Date.now()-e.t<=4*36e5)for(const[k,q]of Object.entries(e.items))it[k]=(it[k]||0)+q;
   const cb=sum(it).c;if(cb<30&&hr>=9){add(1,"Pocos carbohidratos en las últimas 4 h: "+R(cb)+" g.","carbs");food=true}}
- if(c.sleep!==""&&+c.sleep<7)add(+c.sleep<6?2:1,"Dormiste "+c.sleep+" h.","sleep");
+ {const h=slpH(c);if(h!=null&&h<7)add(h<6?2:1,"Dormiste "+h+" h.","sleep")};
  const ot=c.ot||{},gl=Object.keys(c.gi||{}).map(k=>SL(c.gi[k])).filter(Boolean);
  const o=(k,b,t,key)=>{const l=SL(ot[k]);if(l){add(pts(b,l),t,key||k);return true}return false};
  o("dehyd",2,"Poca agua hoy.");if(o("skip",2,"Saltaste comidas."))food=true;o("alc",2,"Alcohol anoche.");o("caf",1,"Mucha cafeína.");
@@ -2127,7 +2153,7 @@ function dizzyRisk(){
  const lv=sc>=4?2:sc>=2?1:0;
  if(lv){if(food)T("Come unos 30-40 g de carbohidratos (banano, arepa, pan o avena) 60-90 min antes y regístralo.","food");
   T("Toma 400-500 ml de agua en la próxima hora y lleva agua al gym.","food");
-  if(c.sleep!==""&&+c.sleep<7)T("Haz un calentamiento más largo y no busques récords hoy.","train");
+  if((slpH(c)??9)<7)T("Haz un calentamiento más largo y no busques récords hoy.","train");
   T(lv===2?((S.set.rmode||"warn")==="strict"?"Hoy evita las prensas y baja series y peso en sentadilla, hip thrust, peso muerto y zancadas: mejor torso ligero, o descansa.":"Hoy ten cuidado extra con prensas, sentadilla, hip thrust, peso muerto y zancadas: empieza ligero y para si notas mareo o presión."):(S.set.rmode||"warn")==="strict"?"Con precaución, la app quita los ejercicios de riesgo de jaqueca (prensas y sentadilla) y baja un poco el peso.":"Con precaución, la app baja un poco series y peso de lo que haces hoy.","train")}
  return{lv,sc,f,fl:fo,tp,tpc,keys}}
 function riskHtml(mode){mode=mode||"all";const r=dizzyRisk(),on=S.cau&&S.cau.d===iso(),pt=patTxt();
@@ -2568,7 +2594,7 @@ ${fold("aja","⏰ "+LL("Alarmas en el iPhone","iPhone alarms"),`<p class="mu">Un
 const has=v=>v!==""&&v!=null&&v!==false;
 function bitacora(){const rows=[];
  for(let i=0;i<14;i++){const d=new Date();d.setDate(d.getDate()-i);const k=iso(d),c=S.check[k],f=sum(dayItems(k)),n=(S.food[k]||[]).length,tr=S.hist.some(h=>h.date===k),xo=tr&&!S.hist.some(h=>h.date===k&&!XS(h.sid)),es=S.set.lang==="es",nf=!!(S.nofood&&S.nofood[k]);
-  const how=c?[has(c.sleep)?c.sleep+" h":"",c.stress?"estrés "+c.stress:"",c.mood?"ánimo "+c.mood:"",c.energy?"energía "+c.energy:""].filter(Boolean).join(" · "):"";
+  const how=c?[slpH(c)?slpH(c)+" h":"",c.stress?"estrés "+c.stress:"",c.mood?"ánimo "+c.mood:"",c.energy?"energía "+c.energy:""].filter(Boolean).join(" · "):"";
   const sy=c?[c.aura&&"aura",c.head&&"mareo/cabeza",...S.zones.filter(z=>pv(k,z.id)>0).map(z=>z.n+" "+pv(k,z.id)),c.sore&&"agujetas",...Object.keys(c.gi||{}).filter(x=>c.gi[x]).map(x=>GI[x]),...Object.keys(c.ot||{}).filter(x=>c.ot[x]).map(x=>OT[x])].filter(Boolean).join(", "):"";
   if(!n&&!tr&&!how&&!sy&&!(c&&c.note))continue;
   rows.push(`<tr><td style="white-space:nowrap">${fdl(k)}${tr?" 🏋️":""}<div class="mu">${tr?(es?"entreno":"training")+(xo?(es?" (extra)":" (extra)"):""):(es?"descanso":"rest")}</div></td><td style="white-space:nowrap">${n?R(f.k)+" kcal<br>"+R(f.p)+" g P"+`${nf?`<div class="mu">${es?"no cuenta":"not counted"}</div>`:""}`:"–"}</td><td>${esc(how||"–")}</td><td>${esc(sy)}${c&&c.note?'<div class="mu">'+esc(c.note)+"</div>":""}</td><td style="width:34px;padding:2px;text-align:center">${n?`<button data-a="nof" data-v="${k}" title="${nf?(es?"Volver a contar este día":"Count this day again"):(es?"No contar este día en los chequeos":"Do not count this day in checks")}" style="width:30px;min-width:0;padding:4px 0;font-size:var(--f4)">${nf?"↺":"⊘"}</button>`:""}</td></tr>`)}
@@ -2618,7 +2644,7 @@ function fdl(d){if(!d||d.length<10)return d||"";const m=+d.slice(5,7)-1,es=LANGE
 function trendCard(){const es=LANGES(),avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,td=iso(),mon=new Date();mon.setHours(12,0,0,0);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));const W=[];
  for(let w=7;w>=0;w--){const a=new Date(mon);a.setDate(a.getDate()-7*w);const days=[...Array(7)].map((_,i)=>{const d=new Date(a);d.setDate(d.getDate()+i);return iso(d)}).filter(d=>d<=td);
   const kc=[],pr=[],sl=[];let se=0,sets=0;
-  days.forEach(d=>{if((S.food[d]||[]).length&&!(S.nofood&&S.nofood[d])){const f=sum(dayItems(d));if(f.k>0){kc.push(f.k);pr.push(f.p)}}const c=S.check[d];if(c&&c.sleep!==""&&c.sleep!=null&&+c.sleep>0)sl.push(+c.sleep)});
+  days.forEach(d=>{if((S.food[d]||[]).length&&!(S.nofood&&S.nofood[d])){const f=sum(dayItems(d));if(f.k>0){kc.push(f.k);pr.push(f.p)}}const c=S.check[d];if(slpH(c)>0)sl.push(slpH(c))});
   S.hist.forEach(h=>{if(days.includes(h.date)&&!h.aborted&&!XS(h.sid)){se++;sets+=Object.values(h.ex||{}).reduce((x,e)=>x+(e.total?1:(e.sets||0)),0)}});
   W.push({d:iso(a),k:avg(kc),p:avg(pr),s:avg(sl),nk:kc.length,se,sets})}
  while(W.length&&W[0].nk===0&&W[0].s===null&&W[0].se===0)W.shift();
@@ -2641,6 +2667,7 @@ ${al("o",adv)}</div>
 ${sfe(chartsCard,"Gráficas")}
 ${sfe(trendCard,"Tendencias")}`}
 const CHLOG=[
+["3.26.0","24 dic","La app decide desde temprano si se puede entrenar. Si ayer comiste menos de la mitad de tu meta y hoy nada, Empezar se abre al registrar comida; si ayer no anotaste nada, primero te pregunta. En el chequeo: hora de acostarte, de dormirte y de despertar, y siesta. Menos de 6 h baja la carga; menos de 4 h, o menos de 6 h si ayer comiste muy poco, bloquea. La siesta suma horas y puede abrirlo, pero no quita los bloqueos por mareo o aura.","The app now decides early whether you can train. If you ate less than half your goal yesterday and nothing today, Start opens once you log food; if nothing was logged yesterday, it asks first. In the check-in: the times you went to bed, fell asleep and woke up, plus naps. Under 6 h lowers the load; under 4 h, or under 6 h if you ate very little yesterday, blocks training. Naps add hours and can open it, but never lift dizziness or aura blocks."],
 ["3.25.0","24 dic","Versión en casa: espalda, bíceps y hombro posterior ya tienen opciones sin equipo (remo bajo la mesa, remo y curl con toalla, elevación en T). Las opciones con banda y barra siguen primero si las marcas. 11 ejercicios de casa estrenan dibujo propio, y en el gimnasio: press plano, extensión de cuádriceps, hip thrust, sentadilla y remo en polea supino.","Home version: back, biceps and rear delts now have no-equipment options (table row, towel row and curl, T raise). Band and bar options still come first if you tick them. 11 home exercises get their own drawings, and at the gym: flat press, leg extension, hip thrust, squat and underhand cable row."],
 ["3.24.0","24 dic","Primeros 13 ejercicios con dibujos propios, con inicio y final: press inclinado en máquina, con mancuernas y con barra, press plano, aperturas en polea, elevaciones laterales, los dos remos en polea sentado, jalón en V, fly invertido, curl con barra EZ, curl martillo y pushdown.","First 13 exercises with our own drawings, showing start and end: incline press on the machine, with dumbbells and with a barbell, flat press, cable flyes, lateral raises, both seated cable rows, V-bar pulldown, reverse fly, EZ-bar curl, hammer curl and pushdown."],
 ["3.23.1","24 dic","Las divisiones entre cabezas de pecho, bíceps, tríceps y glúteo medio siguen la anatomía, también en el mapa de cada ejercicio. En Prioridad por zona, los músculos vecinos salen enteros.","The divisions between the heads of the chest, biceps, triceps and glute med now follow anatomy, also in each exercise's map. In Per-zone priority, neighboring muscles are shown whole."],
@@ -2896,7 +2923,9 @@ document.addEventListener("click",ev=>{
  else if(a==="rstall"){const m=S.set.mode,q=plan().find(x=>x.id===v);(q&&q.rout||[]).forEach(x=>{wkObj("pin")[m+"|"+x.id]={to:v,from:v,force:1};if(S.noin)delete S.noin[x.id+"@"+v]})}
  else if(a==="rstoff"){if(S.pin)delete S.pin.o[S.set.mode+"|"+v];const l=S.live;if(l&&l.ex[v]&&l.ex[v].fz&&!l.ex[v].done&&!l.ex[v].total){l.order=l.order.filter(x=>x!==v);delete l.ex[v]}}
  else if(a==="wpick"){PICKA="";pick=v;pickD=iso();etab="go"}
- else if(a==="start"&&fuelGate()){msg="Antes de entrenar: registra algo con carbohidratos en Comida."}
+ else if(a==="start"&&fuelGate()){const k=fuelGate().k;msg=k==="sleep"?(LANGES()?"Dormiste muy poco: hoy descansa o anota una siesta.":"You slept too little: rest today or log a nap."):k==="ask"?(LANGES()?"Primero responde si ayer comiste normal.":"First answer whether you ate normally yesterday."):"Antes de entrenar: registra algo con carbohidratos en Comida."}
+ else if(a==="yf"){if(v==="ok"){S.nofood=S.nofood||{};S.nofood[isoAdd(iso(),-1)]=1}else chk().yf="low"}
+ else if(a==="nap"){tab="hoy";setTimeout(()=>{const d=$("#chkdet"),q=$('[data-c="nap"]');if(d)d.open=true;if(q){q.scrollIntoView({block:"center"});q.focus({preventScroll:true})}},60)}
  else if(a==="start"){etab="go";start(plan().find(s=>s.id===v))}
  else if(a==="plus1"){const e=S.live.ex[v];if(e&&e.sc==="normal"&&e.n<exMax(v,e)){const k="plus1"+v;if(confirmKey===k){e.n++;confirmKey=""}else confirmKey=k}}
  else if(a==="exo"){const e=S.live.ex[v];if(e){if(EXO.has(e))EXO.delete(e);else EXO.add(e)}}
@@ -3029,7 +3058,7 @@ document.addEventListener("change",ev=>{const x=ev.target,d=x.dataset;if(d.xh!==
  if(d.tm){S.tm={date:iso(),min:+x.value};save();render();return}
  if(d.ses){S.set.scheme[d.ses]=x.value;save();render();return}
  if(d.sx){const e=S.live.ex[d.sx];e.sc=x.value;e.rest="";e.n=e.sc==="s37"?5:e.sn;e.done=0;e.total=0;e.undo=0;stopT();save();render();return}
- if(d.c){chk()[d.c]=x.type==="checkbox"?x.checked:x.value;if(d.c==="head"&&x.checked)logEpi(lastWorked(),"chequeo",null,dizzyRisk().keys);if(d.c==="aura"){if(x.checked){chk().prevAura=S.aura;S.aura=iso()}else if(S.aura===iso())S.aura=chk().prevAura||""}}
+ if(d.c){chk()[d.c]=x.type==="checkbox"?x.checked:x.value;if(d.c==="asleep"||d.c==="woke"){const c=chk();if(c.asleep&&c.woke)c.sleep=String(slpCalc(c)??"")}if(d.c==="head"&&x.checked)logEpi(lastWorked(),"chequeo",null,dizzyRisk().keys);if(d.c==="aura"){if(x.checked){chk().prevAura=S.aura;S.aura=iso()}else if(S.aura===iso())S.aura=chk().prevAura||""}}
  else if(d.mt!==undefined){const e=(S.food[iso()]||[]).find(q=>q.m===d.mt);if(e&&x.value){setT(iso(),e,x.value);S.food[iso()].sort((a,b)=>a.t-b.t)}}
  else if(d.pt!==undefined){const[dd,ii]=d.pt.split("|"),e=(S.food[dd]||[])[+ii];if(e&&x.value)setT(dd,e,x.value)}
  else if(d.ft!==undefined){const L=S.food[iso()],e=L&&L[+d.ft];if(e&&x.value){const[h,mi]=x.value.split(":").map(Number),t=new Date();t.setHours(h,mi,0,0);if(t.getTime()>Date.now())t.setDate(t.getDate()-1);e.t=t.getTime();L.sort((a,b)=>a.t-b.t)}}  else if(d.zp){zpMap()[d.zp]=x.value}
