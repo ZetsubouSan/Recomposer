@@ -404,6 +404,9 @@ body:has(.fjs) #toast{top:calc(114px + env(safe-area-inset-top))}
 :root:not([data-look]) .hoy .wd{font-size:var(--f6);letter-spacing:-.02em}:root:not([data-look])[data-theme=light]{--ac:#176b28;--mu:#4a5b52}
 [data-front] .hot .tyh i{--bg:var(--fa)}[data-front][data-look=diana] .hot .tyr{right:15px;top:14px}
 :root:not([data-look])[data-front] #v .hot:not(#_){margin-inline:0;padding:15px;border-radius:22px}
+
+/* marco de foco: solo al moverse con teclado, y en el color del tema. Safari lo pinta azul al tocar listas y campos */
+:root:not([data-kb]) :focus-visible{outline:none}:root[data-kb] :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -645,7 +648,7 @@ Object.assign(F,{c1797094620307:["Avena con proteína","g",413,14,71,10],c179770
 const FD=id=>(S.over||{})[id]||F[id]||(S.custom||{})[id];
 const OT={flu:"gripe o resfriado",throat:"dolor de garganta",cough:"tos o congestión",fever:"fiebre o escalofríos",sore:"agujetas",headache:"dolor de cabeza leve (sin mareo)",photo:"molesta la luz o el ruido",neck:"cuello o trapecios muy tensos",back:"dolor lumbar",shoulder:"dolor de hombro",sick:"malestar general",dehyd:"poca agua hoy",alc:"alcohol anoche",caf:"mucha cafeína",skip:"salté comidas"};
 const GI={bloat:"hinchazón",reflux:"acidez o reflujo",nausea:"náuseas",gas:"gases o cólicos",constip:"estreñimiento",diarrhea:"diarrea"};
-const VER="v3.37.0";
+const VER="v3.37.1";
 /* rutina de Shuru: repeticiones, descanso y nota de cada ejercicio, iguales a la original (sin sus pesos). Solo valen en ese formato */
 const SHR={inclb:["4-10",120,"Calienta con 2 series suaves de 12. Luego 2 pesadas de 4-5, 3 medias de 8-10 y 2 ligeras al fallo (en estas descansa 60 s).","Warm up with 2 easy sets of 12. Then 2 heavy sets of 4-5, 3 medium sets of 8-10 and 2 light sets to failure (rest 60 s on these).",1],rincl:["13",90],sq:["13",90],dfly:["13",120],elevd:["10",90],dips:["15-20",120,"Con tu peso: unas 20 en la primera serie y unas 15 en las otras dos.","Bodyweight: about 20 on the first set and about 15 on the other two."],
 pullup:["11-14",90,"Al fallo en las 4 series. Shuru baja de 14 a 11.","To failure on all 4 sets. Shuru goes from 14 down to 11.",1],pullw:["10",90],cruz:["5-6",90,"También puedes sostener 10 s en lugar de las repeticiones.","You can also hold for 10 s instead of doing reps."],bor:["10",120,"Calienta con 2 series suaves de 12. Luego 1 o 2 series de trabajo.","Warm up with 2 easy sets of 12. Then 1 or 2 working sets.",1],row1:["13",120,"13 por brazo.","13 per arm."],
@@ -2999,6 +3002,7 @@ ${al("o",adv)}</div>
 ${sfe(chartsCard,"Gráficas")}
 ${sfe(trendCard,"Tendencias")}`}
 const CHLOG=[
+["3.37.1","27 dic","Al tocar una lista o un campo ya no sale el marco azul de Safari, en ningún tema. Si usas teclado, el marco sigue ahí para saber dónde estás, con el color del tema.","Tapping a list or a field no longer shows Safari's blue frame, in any theme. If you use a keyboard, the frame is still there so you know where you are, in the theme's color."],
 ["3.37.0","27 dic","Cada tema dibuja a su manera los ejercicios de hoy, y mientras entrenas ves cuáles llevas: Target un aro, Race plate franjas, Block un mosaico, No boxes puntos en un hilo y Classic una barra en tramos. No boxes pasa a negro puro, con letra más fina y sin rayas; si ya le habías elegido un color, lo conserva. Classic toma las esquinas y los colores de Refined, y Refined desaparece: si lo usabas, quedas en Classic con tu mismo color, modo y fondo.","Each theme draws today's exercises its own way, and while you train you see which ones are done: a ring in Target, slanted bars in Race plate, a mosaic in Block, dots on a thread in No boxes and a split bar in Classic. No boxes is now pure black, with thinner type and no divider lines; if you had picked a color for it, it stays. Classic takes the corners and colors of Refined, and Refined is gone: if you used it, you are now on Classic with the same color, mode and background."],
 ["3.36.0","27 dic","Hoy abre con lo que te toca: rutina, hora, duración y el botón para ir. El chequeo queda cerrado con un resumen en una línea; al tocarlo está todo lo de siempre. Los avisos serios van completos antes del botón. Si ya entrenaste, ves qué sigue y qué día.","Today opens with your workout: session, time, length and the button to go. The check-in stays closed with a one-line summary; tap it and everything is still there. Serious alerts show in full before the button. If you already trained, you see what's next and on which day."],
 ["3.35.1","26 dic","En el tema No boxes, el pre-entreno sin registrar sale de primero en Comida, como en los demás temas. Al registrarlo, pasa a su hora.","In the No boxes theme, pre-workout shows first in Food until you log it, as in the other themes. Once logged, it moves to its time."],
@@ -3147,6 +3151,8 @@ function lkOld(){const o=S.set.lk||{},a=o.afinado;if(S.set.look==="afinado"){if(
 function lkG(k=lkN()){const t=S.set.theme||"lima",o=(S.set.lk||{})[k],d=LKD[k]||(t==="light"?["lima","l",""]:[t,"d",""]),a=Array.isArray(o)?o:d;return[LKC.some(x=>x[0]===a[0])?a[0]:"lima",a[1]==="l"?"l":"d",LKB.some(x=>x[0]===a[2])&&(a[2]!=="foto"||lkPic())?a[2]:"",k==="barra"&&a[3]==="b"?"b":""]}
 function lkSet(v){const[p,x]=v.split(":");if(p==="look"){S.set.look=x;return}const k=lkN(),a=lkG(k);a[{c:0,m:1,b:2,n:3}[p]]=x;(S.set.lk=S.set.lk||{})[k]=a}
 let LKA="";
+document.addEventListener("keydown",e=>{if(e.key==="Tab"||/^Arrow/.test(e.key)&&!e.target.matches("input,textarea"))document.documentElement.setAttribute("data-kb","1")},true);
+document.addEventListener("pointerdown",()=>document.documentElement.removeAttribute("data-kb"),true);
 function applyTheme(){lkOld();const k=lkN(),[c,m,b,n]=lkG(k),gl=S.set.bars==="s"?"":"1",key=[k,c,m,b,n,gl].join();const h=document.documentElement,tv=m==="l"?(c==="lima"?"light":c+"-l"):c;if(key===LKA&&h.getAttribute("data-theme")===tv)return;LKA=key;const at=(n,v)=>v?h.setAttribute(n,v):h.removeAttribute(n);at("data-theme",tv);at("data-look",k==="clasico"?"":k);at("data-bg",b);at("data-st",n);at("data-gl",gl);if(b==="foto")h.style.setProperty("--pic",`url("${lkPic()}")`);else h.style.removeProperty("--pic");at("data-lt",m==="l"?"1":"");at("data-front",LKF.includes(c)?"1":"");at("data-pb",m==="d"&&LKP.includes(c)?"1":"");const q=document.querySelector('meta[name="theme-color"]');if(q)q.setAttribute("content",getComputedStyle(h).getPropertyValue("--bg").trim())}
 /* el visor de Claude escribe su propio data-theme en la pagina: se repone el elegido */
 try{new MutationObserver(()=>{if(LKA)applyTheme()}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]})}catch(e){}
