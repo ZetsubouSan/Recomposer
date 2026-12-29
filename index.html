@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Recomp">
 <meta name="theme-color" content="#0f1412">
@@ -183,7 +183,7 @@ summary :is(.mu,.sm,small){font-size:var(--f5)}
 input[type=time]::-webkit-date-and-time-value{text-align:inherit;margin:0}
 /* en iPhone una hora vacía sale en blanco: se muestra --:-- */
 @supports(-webkit-touch-callout:none){input[type=time][value=""]::before{content:"--:--";opacity:.6;font:600 16px/1.2 -apple-system,system-ui,sans-serif}}
-body{overflow-x:clip}#v{touch-action:pan-y pinch-zoom}#ptr{position:fixed;z-index:8;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);max-width:calc(100vw - 32px);padding:9px 16px;border:1px solid var(--line);border-radius:var(--gr,14px);background:var(--card);color:var(--tx);font-size:var(--f4);font-weight:600;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 6px 20px #0006}
+body{overflow-x:clip}html{touch-action:pan-x pan-y}#v{touch-action:pan-y}.pq2 img{cursor:zoom-in}#zo{position:fixed;inset:0;z-index:9996;background:var(--bg);color:var(--tx);touch-action:none;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#zo button{position:absolute!important;z-index:2;right:14px;top:calc(8px + env(safe-area-inset-top));width:auto!important;min-height:44px;margin:0!important;padding:4px 14px!important;background:var(--bg)!important;border:1px solid var(--line)!important;border-radius:99px!important;box-shadow:none!important;clip-path:none!important;color:var(--tx)!important;font-size:var(--f4);font-weight:500}#zo button::before,#zo button::after{content:none!important}#zo .zv{position:absolute;inset:calc(60px + env(safe-area-inset-top)) 0 env(safe-area-inset-bottom);cursor:grab}#zo .zs{position:absolute;left:0;top:0;display:flex}#zo .zs>div{position:relative;flex:1 1 0;min-width:0;min-height:0}#zo img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none}#zo small{position:absolute;left:12px;top:4px;font-size:var(--f5);color:var(--mu)}#ptr{position:fixed;z-index:8;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);max-width:calc(100vw - 32px);padding:9px 16px;border:1px solid var(--line);border-radius:var(--gr,14px);background:var(--card);color:var(--tx);font-size:var(--f4);font-weight:600;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 6px 20px #0006}
 .bdy{isolation:isolate}[data-body=fibers] .bz{mix-blend-mode:multiply}[data-body=fibers] .bz[fill="#e0301c"]{fill:#ff4a34}[data-body=fibers] .bz[fill="#f0a02c"]{fill:#ffb540}
 /* identidad de cada tema: la forma de cada seccion, no solo el color. :is(#v,.fjp)>.card = una seccion */
 [data-look]{--D:inherit;--mt:#8a92a0;--hot:var(--pb,color-mix(in srgb,var(--ac) 24%,var(--card)))}[data-look][data-lt]{--hot:color-mix(in srgb,var(--ac) 18%,var(--card))}
@@ -699,7 +699,7 @@ Object.assign(F,{c1797094620307:["Avena con proteína","g",413,14,71,10],c179770
 const FD=id=>(S.over||{})[id]||F[id]||(S.custom||{})[id];
 const OT={flu:"gripe o resfriado",throat:"dolor de garganta",cough:"tos o congestión",fever:"fiebre o escalofríos",sore:"agujetas",headache:"dolor de cabeza leve (sin mareo)",photo:"molesta la luz o el ruido",neck:"cuello o trapecios muy tensos",back:"dolor lumbar",shoulder:"dolor de hombro",sick:"malestar general",dehyd:"poca agua hoy",alc:"alcohol anoche",caf:"mucha cafeína",skip:"salté comidas"};
 const GI={bloat:"hinchazón",reflux:"acidez o reflujo",nausea:"náuseas",gas:"gases o cólicos",constip:"estreñimiento",diarrhea:"diarrea"};
-const VER="v3.49.0";
+const VER="v3.50.0";
 /* rutina de Shuru: repeticiones, descanso y nota de cada ejercicio, iguales a la original (sin sus pesos). Solo valen en ese formato */
 const SHR={inclb:["4-10",120,"Calienta con 2 series suaves de 12. Luego 2 pesadas de 4-5, 3 medias de 8-10 y 2 ligeras al fallo (en estas descansa 60 s).","Warm up with 2 easy sets of 12. Then 2 heavy sets of 4-5, 3 medium sets of 8-10 and 2 light sets to failure (rest 60 s on these).",1],rincl:["13",90],sq:["13",90],dfly:["13",120],elevd:["10",90],dips:["15-20",120,"Con tu peso: unas 20 en la primera serie y unas 15 en las otras dos.","Bodyweight: about 20 on the first set and about 15 on the other two."],
 pullup:["11-14",90,"Al fallo en las 4 series. Shuru baja de 14 a 11.","To failure on all 4 sets. Shuru goes from 14 down to 11.",1],pullw:["10",90],cruz:["5-6",90,"También puedes sostener 10 s en lugar de las repeticiones.","You can also hold for 10 s instead of doing reps."],bor:["10",120,"Calienta con 2 series suaves de 12. Luego 1 o 2 series de trabajo.","Warm up with 2 easy sets of 12. Then 1 or 2 working sets.",1],row1:["13",120,"13 por brazo.","13 per arm."],
@@ -1498,7 +1498,7 @@ const bkCmp=()=>new Intl.Collator(LANGES()?"es":"en",{numeric:true}).compare;let
 function bkSort(){const l=LANGES()?"es":"en";if(BKLG===l+BKD.length)return;const c=bkCmp();BKD.sort((a,b)=>c(a[l],b[l]));BKLG=l+BKD.length}
 /* dibujos de los de rutina: salen de exj.json, que se pide solo si hay alguno a la vista */
 /* en la ficha, el dibujo grande (1024) reemplaza al normal cuando ya cargo: mismo marco, sirve para acercar. Sin internet queda el normal */
-function hdUp(el){el.querySelectorAll(".pq2 img[src]").forEach(m=>{if(m.dataset.up)return;const s=m.getAttribute("src"),u=m.dataset.hd?`bank/hd/${m.dataset.hd}.webp`:/^bank\/[^/]+$/.test(s)?s.replace("bank/","bank/hd/"):"";if(!u)return;m.dataset.up=1;const n=new Image;n.src=u;n.decode().then(()=>{if(m.isConnected)m.src=u}).catch(()=>{})})}
+function hdUp(el,k=".pq2 img[src]"){el.querySelectorAll(k).forEach(m=>{if(m.dataset.up)return;const s=m.getAttribute("src"),u=m.dataset.hd?`bank/hd/${m.dataset.hd}.webp`:/^bank\/[^/]+$/.test(s)?s.replace("bank/","bank/hd/"):"";if(!u)return;m.dataset.up=1;const n=new Image;n.src=u;n.decode().then(()=>{if(m.isConnected)m.src=u}).catch(()=>{})})}
 function bkPics(){if(!BKO)return;const q=BKO.querySelectorAll("[data-bko]:not([src])");if(!q.length)return;if(!EXI){exLoad();return}q.forEach(m=>{const [i,n]=m.dataset.bko.split(":"),u=exIm(i)[n];if(u){m.src=u;m.dataset.hd=EXI.map[i]+"-"+n}else m.parentElement.remove()/* los de una sola pose */});const a=BKO.querySelector("[data-boa]");if(a&&EXI.ap.includes(a.dataset.boa))a.hidden=false;if(BKF.id)hdUp(BKO)}
 let BKD=null,BKO=null;const BKF={zone:"",q:"",bp:"",eq:"*",cat:"",pg:1,id:null,mine:"",add:null,off:null};
 let BKB=null;/* la lista mientras hay una ficha encima: {el: su capa, ch: ejercicios que cambiaron} */
@@ -3359,6 +3359,7 @@ ${al("o",adv)}</div>
 ${sfe(chartsCard,"Gráficas")}
 ${sfe(trendCard,"Tendencias")}`}
 const CHLOG=[
+["3.50.0","29 dic","La app ya no se agranda por accidente con pellizcos ni dobles toques. Para ver un dibujo en grande, tócalo dentro del ejercicio: ahí sí puedes acercarlo.","The app no longer zooms by accident when you pinch or double-tap. To see a picture up close, tap it inside the exercise: there you can zoom in."],
 ["3.49.0","29 dic","En la biblioteca hay un botón para ir arriba después de bajar un buen tramo. Tócalo otra vez y vuelves a donde ibas. Cerrar y Volver quedan siempre visibles.","The library has a button to go to the top once you've scrolled a good way down. Tap it again and you're back where you were. Close and Back always stay in view."],
 ["3.48.2","29 dic","Halar hacia abajo para actualizar ya funciona dentro de la biblioteca, en la lista y en cada ejercicio. Al terminar, vuelves a donde estabas.","Pulling down to update now works inside the library, in the list and in each exercise. When it finishes, you're back where you were."],
 ["3.48.1","29 dic","La biblioteca vuelve justo a donde estabas, también si cambias de app, y al cerrarla empieza de nuevo por el principio. La lista va en orden alfabético por el nombre que ves y todos los dibujos tienen el mismo marco y más resolución para acercarlos. Las miniaturas ocupan lo mismo que «Sin imagen», así todas las filas quedan parejas. Hay instrucciones corregidas en cinco ejercicios para que coincidan con su dibujo. Dos ejercicios quedan sin imagen hasta tener el dibujo correcto: elevación palmas arriba en polea y curl femoral de pie a una pierna.","The library goes back to exactly where you were, even if you switch apps, and starts from the top again once you close it. The list is in alphabetical order by the name you see, and all pictures share the same frame, with more detail when you zoom in. Thumbnails take the same space as “No picture”, so all rows line up. Five exercises have corrected instructions to match their picture. Two exercises have no picture until the right one is ready: palms-up cable raise and standing single-leg hamstring curl."],
@@ -3933,7 +3934,28 @@ function swEnd(ev){const w=SW;SW=null;if(!w||!w.on)return;SWK=performance.now();
  if(calm)go();else{swSet(d*W,120,.3);SWT=setTimeout(go,125)}}
 /* soltar tras deslizar no cuenta como toque */
 let SWK=-1e9;document.addEventListener("click",ev=>{if(performance.now()-SWK<350&&ev.isTrusted&&($("#v").contains(ev.target)||BKO&&BKO.contains(ev.target))){ev.preventDefault();ev.stopImmediatePropagation()}},true);
-document.addEventListener("touchmove",ev=>{if(DND&&ev.cancelable)ev.preventDefault();if(SW)swMove(ev)},{passive:false});
+document.addEventListener("touchmove",ev=>{if((DND||ev.touches.length>1)&&ev.cancelable)ev.preventDefault();if(SW)swMove(ev)},{passive:false});
+/* la app no se agranda con pellizco ni doble toque (Safari de iPhone no hace caso solo con el viewport) */
+["gesturestart","gesturechange"].forEach(t=>document.addEventListener(t,ev=>ev.preventDefault(),{passive:false}));
+/* dibujo en grande: se toca en la ficha, y aquí sí se acerca (dos dedos o doble toque) y se mueve. Cambia el tamaño real, no una escala, para que no se vea borroso */
+let ZO=null;
+function zoClose(){if(!ZO)return;removeEventListener("resize",ZO.fit);ZO.el.remove();const f=ZO.f;ZO=null;if(f&&f.isConnected)f.focus({preventScroll:true})}
+function zoOpen(box){const im=[...box.querySelectorAll("img[src]")];if(!im.length||ZO)return;const es=LANGES(),el=document.createElement("div");el.id="zo";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label",es?"Dibujo en grande":"Large picture");
+ el.innerHTML=`<button>${es?"Cerrar":"Close"}</button><div class="zv"><div class="zs"></div></div>`;const V=el.querySelector(".zv"),G=el.querySelector(".zs"),n=im.length;
+ im.forEach((m,i)=>{const d=document.createElement("div"),c=document.createElement("img");c.alt="";c.src=m.getAttribute("src");if(m.dataset.hd)c.dataset.hd=m.dataset.hd;d.append(c);if(n>1){const t=document.createElement("small");t.textContent=i?es?"Final":"End":es?"Inicio":"Start";d.append(t)}G.append(d)});
+ let W,H,bw,bh,s=1,x=0,y=0,b=null,tap=null;const P=new Map(),lim=(v,a,t)=>t<=a?(a-t)/2:Math.min(0,Math.max(a-t,v));
+ const put=()=>{const w=bw*s,h=bh*s;x=lim(x,W,w);y=lim(y,H,h);G.style.width=w+"px";G.style.height=h+"px";G.style.transform=`translate(${x}px,${y}px)`};
+ const fit=()=>{W=V.clientWidth;H=V.clientHeight;const v=H>=W,a=v?Math.min(W-16,H/n):Math.min(H,(W-16)/n);G.style.flexDirection=v?"column":"row";bw=v?a:a*n;bh=v?a*n:a;s=1;x=y=0;P.clear();b=null;put()};
+ const at=(q,px,py)=>{q=Math.min(5,Math.max(1,q));x=px-(px-x)*q/s;y=py-(py-y)*q/s;s=q;put()};
+ const base=()=>{const q=[...P.values()];b=q.length?{x:q.reduce((a,p)=>a+p.x,0)/q.length,y:q.reduce((a,p)=>a+p.y,0)/q.length,d:q.length>1?Math.hypot(q[0].x-q[1].x,q[0].y-q[1].y):0}:null};
+ const pos=ev=>{const r=V.getBoundingClientRect();return{x:ev.clientX-r.left,y:ev.clientY-r.top}};
+ V.addEventListener("pointerdown",ev=>{if(P.size>1)return;const p=pos(ev);try{V.setPointerCapture(ev.pointerId)}catch(e){}P.set(ev.pointerId,p);if(P.size>1)tap=null;else tap={...p,t:ev.timeStamp,l:tap&&tap.up&&ev.timeStamp-tap.up<320&&Math.hypot(p.x-tap.x,p.y-tap.y)<40};base()});
+ V.addEventListener("pointermove",ev=>{if(!P.has(ev.pointerId))return;const p=pos(ev);P.set(ev.pointerId,p);if(tap&&Math.hypot(p.x-tap.x,p.y-tap.y)>10)tap=null;const o=b;base();x+=b.x-o.x;y+=b.y-o.y;if(o.d&&b.d)at(s*b.d/o.d,b.x,b.y);else put()});
+ const up=ev=>{if(!P.delete(ev.pointerId))return;base();if(ev.type!=="pointerup"||!tap||P.size||ev.timeStamp-tap.t>300){if(!P.size)tap=null;return}if(tap.l){at(s>1.05?1:2.5,tap.x,tap.y);tap=null}else tap.up=ev.timeStamp};
+ V.addEventListener("pointerup",up);V.addEventListener("pointercancel",up);V.addEventListener("wheel",ev=>{ev.preventDefault();const p=pos(ev);at(s*Math.exp(-ev.deltaY/300),p.x,p.y)},{passive:false});
+ el.firstChild.onclick=zoClose;ZO={el,fit,f:document.activeElement,st:()=>({s,x,y,W,H,bw,bh})};document.body.append(el);fit();addEventListener("resize",fit);el.firstChild.focus({preventScroll:true});hdUp(G,"img")}
+document.addEventListener("click",ev=>{const m=ev.target.closest&&ev.target.closest(".pq2 img");if(m&&!m.closest("button,a,summary"))zoOpen(m.closest(".pq2"))});
+addEventListener("keydown",ev=>{if(ZO&&ev.key==="Escape"){ev.stopPropagation();zoClose()}},true);
 /* si las imágenes del banco no están sueltas (vista previa), salen de un paquete */
 const PKB={},PKS={};let PKI=null;
 document.addEventListener("error",ev=>{const e=ev.target;if(!e||e.nodeName!=="IMG")return;const m=(e.getAttribute("src")||"").match(/^bank\/(.+\.webp)$/);if(!m||e.dataset.pk===m[1])return;const f=m[1];e.dataset.pk=f;
