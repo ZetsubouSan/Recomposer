@@ -2583,8 +2583,8 @@ function bgWav(sec,kind){const k=toneFor(kind),sr=8000,tail=(TDUR[k]||1)+.4,n=Ma
 function stopBg(){if(bga){try{bga.pause()}catch(e){}if(bga._u)URL.revokeObjectURL(bga._u);bga=null}}
 function startT(s,lab,cb,kind){acx();stopBg();T={end:Date.now()+s*1000,lab,rang:false,bg:false,cb,dur:s,kind,warned:11};startBg(s,kind);tick()}
 function startBg(s,kind){if(bgOn()&&s>0){try{const u=bgWav(s,kind),a=new Audio(u);a._u=u;bga=a;const pr=a.play();if(pr&&pr.then)pr.then(()=>{if(bga===a&&T)T.bg=true},()=>{})}catch(e){}}}
-function stopT(){T=null;stopBg();$("#timer").style.display="none"}
-function tick(){if(!T)return;const s=Math.max(0,Math.ceil((T.end-Date.now())/1000));$("#timer").style.display="flex";$("#tclock").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");$("#tlab").textContent=s?T.lab:"¡Siguiente serie!";if(s&&s<=11&&warnOn(T.dur)){if(s<T.warned){T.warned=s;if(!(T.bg&&bga&&!bga.paused))playTone("blip",volV())}clearTimeout(tkT);tkT=setTimeout(tick,(T.end-Date.now())%1000+5)}if(!s&&!T.rang){T.rang=true;if(!(T.bg&&bga&&!bga.paused))beep(T.kind);else if(navigator.vibrate)navigator.vibrate([200,100,200]);const cb=T.cb;if(cb){T.cb=null;cb()}}}
+function stopT(){T=null;stopBg();$("#timer").style.display="none";wakeSync()}
+function tick(){if(!T)return;const s=Math.max(0,Math.ceil((T.end-Date.now())/1000));$("#timer").style.display="flex";$("#tclock").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");$("#tlab").textContent=s?T.lab:"¡Siguiente serie!";if(s&&s<=11&&warnOn(T.dur)){if(s<T.warned){T.warned=s;if(!(T.bg&&bga&&!bga.paused))playTone("blip",volV())}clearTimeout(tkT);tkT=setTimeout(tick,(T.end-Date.now())%1000+5)}if(!s&&!T.rang){T.rang=true;if(!(T.bg&&bga&&!bga.paused))beep(T.kind);else if(navigator.vibrate)navigator.vibrate([200,100,200]);const cb=T.cb;if(cb){T.cb=null;cb()}}wakeSync()}
 setInterval(tick,500);
 /* ---------- gesto de atrás del iPhone (historial del navegador) ---------- */
 try{history.scrollRestoration="manual"}catch(e){}
@@ -3450,7 +3450,7 @@ ${al("o",adv)}</div>
 ${sfe(chartsCard,"Gráficas")}
 ${sfe(trendCard,"Tendencias")}`}
 const CHLOG=[
-["3.51.1","31 dic","El aviso del timer ahora suena cada segundo durante los últimos 10, no solo una vez. Se prende o apaga en Ajustes, App, Sonido.","The timer warning now sounds every second for the last 10, not just once. Turn it on or off in Settings, App, Sound."],
+["3.51.1","31 dic","El aviso del timer ahora suena cada segundo durante los últimos 10, no solo una vez. Se prende o apaga en Ajustes, App, Sonido. La pantalla sigue encendida en los aguantes para tendones, las rutinas extra y cualquier timer.","The timer warning now sounds every second for the last 10, not just once. Turn it on or off in Settings, App, Sound. The screen now stays on during tendon holds, extra routines and any timer."],
 ["3.51.0","31 dic","Plan para tendones de rodilla y codo: cuatro etapas que cambian tus ejercicios según el dolor de cada mañana. Se empieza en Hoy.","A plan for knee and elbow tendons: four stages that change your exercises based on each morning's pain. Start it in Today."],
 ["3.50.0","29 dic","La app ya no se agranda por accidente con pellizcos ni dobles toques. Para ver un dibujo en grande, tócalo dentro del ejercicio: ahí sí puedes acercarlo.","The app no longer zooms by accident when you pinch or double-tap. To see a picture up close, tap it inside the exercise: there you can zoom in."],
 ["3.49.0","29 dic","En la biblioteca hay un botón para ir arriba después de bajar un buen tramo. Tócalo otra vez y vuelves a donde ibas. Cerrar y Volver quedan siempre visibles.","The library has a button to go to the top once you've scrolled a good way down. Tap it again and you're back where you were. Close and Back always stay in view."],
@@ -3601,7 +3601,11 @@ function renderZ(){const el=$("#zres");if(!el)return;const q=norm(($("#zs").valu
  el.innerHTML=ids.length?ids.map(k=>`<button data-a="selz" data-v="${k}" class="${k===selZ?"pri":""}">${esc(ZC[k][0])}</button>`).join(""):'<span class="mu">Sin resultados. Prueba "otra".</span>';
  $("#zsel").textContent=selZ?"Elegida: "+ZC[selZ][0]:""}
 let wl=null;
-async function wakeSync(){try{if((S.live||AB||FX)&&!wl&&navigator.wakeLock&&!document.hidden){wl=await navigator.wakeLock.request("screen");wl.addEventListener("release",()=>{wl=null})}else if(!(S.live||AB||FX)&&wl){const w=wl;wl=null;await w.release()}}catch(e){wl=null}}
+let wlQ=0;/* pantalla despierta: sesión, guiadas y cualquier timer corriendo */
+const wakeOn=()=>!!(S.live||AB||FX||TNH||OPR&&!OPR.cd||T&&!T.rang);
+async function wakeSync(){if(wlQ)return;const on=wakeOn();if(on===!!wl||on&&(!navigator.wakeLock||document.hidden))return;wlQ=1;
+ try{if(on){const w=await navigator.wakeLock.request("screen");if(!w.released){wl=w;w.addEventListener("release",()=>{if(wl===w)wl=null})}}else{const w=wl;wl=null;await w.release()}}catch(e){}
+ wlQ=0;if(!wakeOn()&&wl)wakeSync()}
 function fixNum(rt){(rt||document).querySelectorAll('input[type="number"][inputmode="decimal"]').forEach(x=>{try{x.type="text";x.removeAttribute("step");x.removeAttribute("min");x.removeAttribute("max");x.setAttribute("autocomplete","off")}catch(e){}})}
 try{new MutationObserver(()=>fixNum()).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
 /* los nombres de temas y colores van en ingles en los dos idiomas (lo decide ch). temas: forma (LKS), color (LKC), modo d/l y fondo (LKB). Cada forma guarda lo suyo en S.set.lk; Clasico sigue leyendo S.set.theme */
